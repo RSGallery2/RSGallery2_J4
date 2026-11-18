@@ -619,7 +619,7 @@ class GalleryModel extends AdminModel
 //            $children = ArrayHelper::toInteger($children);
 //
 //            // Update the menutype field in all nodes where necessary.
-//            $query = $db->getQuery(true)
+//            $query = $db->createQuery()
 //                ->update($db->quoteName('#__menu'))
 //                ->set($db->quoteName('menutype') . ' = :menutype')
 //                ->whereIn($db->quoteName('id'), $children)

@@ -338,7 +338,7 @@ class Rsg2_galleryHelper implements DatabaseAwareInterface
 //
 //        // Datenbank-Abfrage mit Limit
 //        $db = Factory::getDbo();
-//        $query = $db->getQuery(true)->select('*')->from('#__content');
+//        $query = $db->createQuery()->select('*')->from('#__content');
 //        $items = $db->setQuery($query, $limitstart, $limit)->loadObjectList();
 //
 //        // HTML-Output generieren (oder JSON zurückgeben)
