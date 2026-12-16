@@ -92,7 +92,7 @@ Each part follows standard Joomla 4+ MVC: `src/{Controller,Model,View,Table,Fiel
 - The version, creation date and copyright year in the manifests are normally changed by the build (`/build` skill), not by hand. A DB schema change needs a new `sql/updates/mysql/<version>.sql`.
 - Language strings live in `language/en-GB/*.ini` per extension part, with the `COM_RSGALLERY2_` prefix.
 
-- Before any changes discuss your ideas and wait for confirmtion.
+- Before any changes discuss your ideas and wait for confirmation.
 
 
 
