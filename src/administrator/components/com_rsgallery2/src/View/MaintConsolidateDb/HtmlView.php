@@ -13,12 +13,11 @@ namespace Rsgallery2\Component\Rsgallery2\Administrator\View\MaintConsolidateDb;
 //use \Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Form\Form;
+use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\HTML\Helpers\Sidebar;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\ImageReferences;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\Rsgallery2Helper;
@@ -103,7 +102,11 @@ class HtmlView extends BaseHtmlView
         // Factory::getContainer()->get(FormFactoryInterface::class)->createForm($name, $options);
         $xmlFile    = JPATH_BASE . '/components/com_rsgallery2' . '/forms/maintConsolidateDB.xml';
 
-        $this->form = Form::getInstance('maintConsolidateDB', $xmlFile);
+        $this->form = Factory::getContainer()->get(FormFactoryInterface::class)->createForm('maintConsolidateDB');
+
+        if (!$this->form->loadFile($xmlFile)) {
+            throw new \RuntimeException('Could not load form file: ' . $xmlFile);
+        }
 
         $this->isJ3xRsg2DataExisting = J3xExistModel::J3xConfigTableExist();
 
@@ -140,7 +143,7 @@ class HtmlView extends BaseHtmlView
     protected function addToolbar($Layout)
     {
         // Get the toolbar object instance
-        $toolbar = Toolbar::getInstance('toolbar');
+        $toolbar = $this->getDocument()->getToolbar();
 
         // on develop show open tasks if existing
         if (!empty($this->isDevelop)) {

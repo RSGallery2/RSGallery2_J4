@@ -17,7 +17,6 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Router\Route;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\CreditsEnumeration;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\CreditsExternal;
@@ -149,7 +148,7 @@ class HtmlView extends BaseHtmlView
 
         // Check for errors.
         /* Must load form before
-        if (count($errors = $this->get('Errors')))
+        if (count($errors = $this->getModel()->getErrors()))
         {
             throw new GenericDataException(implode("\n", $errors), 500);
         }
@@ -190,7 +189,7 @@ class HtmlView extends BaseHtmlView
     protected function addToolbar()
     {
         // Get the toolbar object instance
-        $toolbar = Toolbar::getInstance('toolbar');
+        $toolbar = $this->getDocument()->getToolbar();
 
         // on develop show open tasks if existing
         if (!empty($this->isDevelop)) {

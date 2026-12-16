@@ -81,7 +81,7 @@ class GalleryField extends FormField
 
             if (!isset($scriptSelect[$this->id])) {
                 //? title -> ? name
-                Factory::getApplication()->getDocument()->addScriptDeclaration(
+                Factory::getApplication()->getDocument()->getWebAssetManager()->addInlineScript(
                     "
 				function jSelectGallery_" . $this->id . "(id, title, object) {
 					window.processModalSelect('Gallery', '" . $this->id . "', id, title, '', object);

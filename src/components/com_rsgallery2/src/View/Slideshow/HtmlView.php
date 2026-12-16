@@ -13,9 +13,9 @@
 namespace Rsgallery2\Component\Rsgallery2\Site\View\Slideshow;
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\MVC\Model\State;
 use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\Object\CMSObject;
 use Joomla\CMS\Pagination\Pagination;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\User\User;
@@ -35,7 +35,7 @@ class HtmlView extends BaseHtmlView
     /**
      * The model state
      *
-     * @var    CMSObject
+     * @var    State
      * @since  3.1
      */
     protected $state;

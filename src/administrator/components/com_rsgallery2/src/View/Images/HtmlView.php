@@ -13,6 +13,7 @@ namespace Rsgallery2\Component\Rsgallery2\Administrator\View\Images;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
+use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\HTML\Helpers\Sidebar;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -20,7 +21,6 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Pagination\Pagination;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\Component\Content\Administrator\Extension\ContentComponent;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\Rsgallery2Helper;
@@ -148,7 +148,11 @@ class HtmlView extends BaseHtmlView
         // for batch ToDo: remove
 
         $xmlFile    = JPATH_COMPONENT_ADMINISTRATOR . '/forms/images.xml';
-        $this->form = Form::getInstance('images', $xmlFile);
+        $this->form = Factory::getContainer()->get(FormFactoryInterface::class)->createForm('images');
+
+        if (!$this->form->loadFile($xmlFile)) {
+            throw new \RuntimeException('Could not load form file: ' . $xmlFile);
+        }
 
         // Check for errors.
         if (count($errors = $model->getErrors())) {
@@ -246,7 +250,7 @@ class HtmlView extends BaseHtmlView
         $user = $this->getCurrentUser();
 
         // Get the toolbar object instance
-        $toolbar = Toolbar::getInstance('toolbar');
+        $toolbar = $this->getDocument()->getToolbar();
 
         switch ($Layout) {
             case 'images_raw':

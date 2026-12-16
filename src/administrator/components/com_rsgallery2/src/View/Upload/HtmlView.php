@@ -12,7 +12,7 @@ namespace Rsgallery2\Component\Rsgallery2\Administrator\View\Upload;
 
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Form\Form;
+use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\Helper\MediaHelper;
 use Joomla\CMS\HTML\Helpers\Sidebar;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -76,7 +76,11 @@ class HtmlView extends BaseHtmlView
         //--- Form --------------------------------------------------------------------
 
         $xmlFile = JPATH_COMPONENT_ADMINISTRATOR . '/forms/upload.xml';
-        $form    = Form::getInstance('upload', $xmlFile);
+        $form    = Factory::getContainer()->get(FormFactoryInterface::class)->createForm('upload');
+
+        if (!$form->loadFile($xmlFile)) {
+            throw new \RuntimeException('Could not load form file: ' . $xmlFile);
+        }
 
         // Check for errors.
         /* Must load form before */
@@ -158,7 +162,7 @@ class HtmlView extends BaseHtmlView
 
         /**
         // Check for errors.
-        if (count($errors = $this->get('Errors')))
+        if (count($errors = $this->getModel()->getErrors()))
         {
             throw new \RuntimeException(implode('<br />', $errors), 500);
         }
@@ -224,7 +228,7 @@ class HtmlView extends BaseHtmlView
         $toolbar->cancel('config.cancel', 'JTOOLBAR_CLOSE');
 
 //      // Get the toolbar object instance
-//      $toolbar = Toolbar::getInstance('toolbar');
+//      $toolbar = $this->getDocument()->getToolbar();
 
 //      // Options button.
 //      if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_rsgallery2'))

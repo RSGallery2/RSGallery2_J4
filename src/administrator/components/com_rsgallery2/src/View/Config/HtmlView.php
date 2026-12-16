@@ -17,7 +17,6 @@ use Joomla\CMS\HTML\Helpers\Sidebar;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\ManifestHelper;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\Rsgallery2Helper;
@@ -89,7 +88,7 @@ class HtmlView extends BaseHtmlView
 	protected function addToolbar($Layout)
 	{
 		// Get the toolbar object instance
-		$toolbar = Toolbar::getInstance('toolbar');
+		$toolbar = $this->getDocument()->getToolbar();
 
 		// on develop show open tasks if existing
 		if (!empty($this->isDevelop))

@@ -16,7 +16,6 @@ use Joomla\CMS\HTML\Helpers\Sidebar;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\Utilities\ArrayHelper;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\ImageExif;
@@ -103,7 +102,7 @@ class HtmlView extends BaseHtmlView
 
         // Check for errors.
         /* Must load form before
-        if (count($errors = $this->get('Errors')))
+        if (count($errors = $this->getModel()->getErrors()))
         {
             throw new GenericDataException(implode("\n", $errors), 500);
         }
@@ -285,7 +284,7 @@ class HtmlView extends BaseHtmlView
     protected function addToolbar($Layout)
     {
         // Get the toolbar object instance
-        $toolbar = Toolbar::getInstance('toolbar');
+        $toolbar = $this->getDocument()->getToolbar();
 
         switch ($Layout) {
             case 'prepared':

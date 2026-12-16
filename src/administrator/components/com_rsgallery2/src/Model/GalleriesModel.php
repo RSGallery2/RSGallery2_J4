@@ -18,6 +18,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\CMS\Table\Table;
+use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\QueryInterface;
 
@@ -534,8 +535,8 @@ class GalleriesModel extends ListModel
                 $ImgInfo['id']   = $row->id;
 
                 //$ImgInfo['user'] = rsgallery2ModelGalleries::getUsernameFromId($row->uid);
-                $user = Factory::getUser($row->created_by);
-                //$ImgInfo['user'] = $user->get('username');
+                $user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById((int) $row->created_by);
+                //$ImgInfo['user'] = $user->username;
                 $ImgInfo['user'] = $user->name;
                 //$ImgInfo['user'] = "*Finnern was auch immer";
 
@@ -589,8 +590,8 @@ class GalleriesModel extends ListModel
                 $ImgInfo['id']   = $row->id;
 
                 //$ImgInfo['user'] = rsgallery2ModelGalleries::getUsernameFromId($row->uid);
-                $user            = Factory::getUser($row->created_by);
-                //$ImgInfo['user'] = $user->get('username');
+                $user            = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById((int) $row->created_by);
+                //$ImgInfo['user'] = $user->username;
                 $ImgInfo['user'] = $user->name;
                 //$ImgInfo['user'] = "*Finnern was auch immer";
 

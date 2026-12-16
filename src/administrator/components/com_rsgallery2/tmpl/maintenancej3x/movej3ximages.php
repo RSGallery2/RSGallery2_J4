@@ -35,7 +35,7 @@ Text::script('COM_RSGALLERY2_PLEASE_CHOOSE_A_GALLERY_FIRST', true);
 
 // Drag and Drop security id on ajax call.
 $script[] = 'var Token = \'' . Session::getFormToken() . '\';';
-Factory::getApplication()->getDocument()->addScriptDeclaration(implode("\n", $script));
+Factory::getApplication()->getDocument()->getWebAssetManager()->addInlineScript(implode("\n", $script));
 
 // $app = Factory::getApplication();
 

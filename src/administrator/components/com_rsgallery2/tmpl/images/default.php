@@ -17,6 +17,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
+use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\String\Inflector;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -273,6 +274,13 @@ echo Route::_('index.php?option=com_rsgallery2&view=images'); ?>"
                             endif; ?>>
 
                         <?php
+                        // users of created_by / modified_by, loaded once per id
+                        $userFactory = Factory::getContainer()->get(UserFactoryInterface::class);
+                        $listUsers   = [];
+                        $loadUser    = function ($id) use ($userFactory, &$listUsers) {
+                            return $listUsers[(int) $id] ??= $userFactory->loadUserById((int) $id);
+                        };
+
                         foreach ($this->items as $i => $item) : ?>
                             <?php
                             // Get permissions
@@ -284,8 +292,8 @@ echo Route::_('index.php?option=com_rsgallery2&view=images'); ?>"
                             $editLink        = Route::_('index.php?option=com_rsgallery2&task=image.edit&id=' . $item->id);
                             $editGalleryLink = Route::_("index.php?option=com_rsgallery2&task=gallery.edit&id=" . $item->gallery_id);
 
-                            $created_by  = Factory::getUser($item->created_by);
-                            $modified_by = Factory::getUser($item->modified_by);
+                            $created_by  = $loadUser($item->created_by);
+                            $modified_by = $loadUser($item->modified_by);
                             if (empty($modified_by->name))
                             {
                                 $modified_by = $created_by;

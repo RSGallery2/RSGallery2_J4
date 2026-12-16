@@ -115,7 +115,7 @@ class HtmlView extends BaseHtmlView
         //$section = $this->state->get('gallery.section') ? $this->state->get('gallery.section') . '.' : '';
         //$this->canDo = ContentHelper::getActions($this->state->get('gallery.component'), $section . 'gallery', $this->item->id);
         $this->canDo = ContentHelper::getActions('com_rsgallery2', 'gallery', $this->item->id);
-        $this->assoc = $this->get('Assoc');
+        $this->assoc = $this->getModel()->getAssoc();
 
         // Check for errors.
         if (count($errors = $model->getErrors())) {
@@ -162,7 +162,7 @@ class HtmlView extends BaseHtmlView
     protected function addToolbar($Layout = 'default')
     {
         // Get the toolbar object instance
-        $toolbar = Toolbar::getInstance('toolbar');
+        $toolbar = $this->getDocument()->getToolbar();
 
         // on develop show open tasks if existing
         if (!empty($this->isDevelop)) {
@@ -201,7 +201,7 @@ class HtmlView extends BaseHtmlView
                 $toolbar->apply('image.apply');
                 $toolbar->save('image.save');
 
-                $toolbar = Toolbar::getInstance('toolbar');
+                $toolbar = $this->getDocument()->getToolbar();
 
                 //--- image rotate / flip -----------------------------------
 

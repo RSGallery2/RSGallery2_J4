@@ -13,13 +13,12 @@ namespace Rsgallery2\Component\Rsgallery2\Administrator\View\Develop;
 //use \Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Form\Form;
+use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\HTML\Helpers\Sidebar;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\InstallMessage;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\Rsgallery2Helper;
@@ -178,7 +177,11 @@ class HtmlView extends BaseHtmlView
                 //--- Form --------------------------------------------------------------------
 
                 $xmlFile    = JPATH_COMPONENT_ADMINISTRATOR . '/forms/InstallMessage.xml';
-                $this->form = Form::getInstance('upload', $xmlFile);
+                $this->form = Factory::getContainer()->get(FormFactoryInterface::class)->createForm('upload');
+
+                if (!$this->form->loadFile($xmlFile)) {
+                    throw new \RuntimeException('Could not load form file: ' . $xmlFile);
+                }
 
                 $input        = Factory::getApplication()->input;
                 $lowerVersion = $input->get('lowerVersion', '', 'STRING');
@@ -223,7 +226,11 @@ class HtmlView extends BaseHtmlView
                 //--- Form --------------------------------------------------------------------
 
                 $xmlFile = JPATH_COMPONENT_ADMINISTRATOR . '/forms/createImages.xml';
-                $form    = Form::getInstance('createImages', $xmlFile);
+                $form    = Factory::getContainer()->get(FormFactoryInterface::class)->createForm('createImages');
+
+                if (!$form->loadFile($xmlFile)) {
+                    throw new \RuntimeException('Could not load form file: ' . $xmlFile);
+                }
 
                 // Check for errors.
                 /* Must load form before */
@@ -288,7 +295,7 @@ class HtmlView extends BaseHtmlView
     protected function addToolbar($Layout)
     {
         // Get the toolbar object instance
-        $toolbar = Toolbar::getInstance('toolbar');
+        $toolbar = $this->getDocument()->getToolbar();
 
         switch ($Layout) {
 // removed

@@ -12,13 +12,12 @@ namespace Rsgallery2\Component\Rsgallery2\Administrator\View\MaintenanceJ3x;
 
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Form\Form;
+use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\HTML\Helpers\Sidebar;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\Filesystem\Path;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\Rsgallery2Helper;
@@ -277,7 +276,11 @@ class HtmlView extends BaseHtmlView
                     //--- Form --------------------------------------------------------------------
 
                     $xmlFile = JPATH_COMPONENT_ADMINISTRATOR . '/forms/moveJ3xImages.xml';
-                    $form    = Form::getInstance('movej3ximages', $xmlFile);
+                    $form    = Factory::getContainer()->get(FormFactoryInterface::class)->createForm('movej3ximages');
+
+                    if (!$form->loadFile($xmlFile)) {
+                        throw new \RuntimeException('Could not load form file: ' . $xmlFile);
+                    }
 
                     // Check for errors. Form must beloaded before
                     if ($errors = $model->getErrors()) {
@@ -386,7 +389,11 @@ class HtmlView extends BaseHtmlView
                     //--- Form --------------------------------------------------------------------
 
                     $xmlFile = JPATH_COMPONENT_ADMINISTRATOR . '/forms/moveJ3xImages.xml';
-                    $form    = Form::getInstance('movej3ximages', $xmlFile);
+                    $form    = Factory::getContainer()->get(FormFactoryInterface::class)->createForm('movej3ximages');
+
+                    if (!$form->loadFile($xmlFile)) {
+                        throw new \RuntimeException('Could not load form file: ' . $xmlFile);
+                    }
 
                     // Check for errors.
                     /* Must load form before */
@@ -413,7 +420,11 @@ class HtmlView extends BaseHtmlView
                     //--- Form --------------------------------------------------------------------
 
                     $xmlFile = JPATH_COMPONENT_ADMINISTRATOR . '/forms/resetupgradeflags.xml';
-                    $form    = Form::getInstance('movej3ximages', $xmlFile);
+                    $form    = Factory::getContainer()->get(FormFactoryInterface::class)->createForm('movej3ximages');
+
+                    if (!$form->loadFile($xmlFile)) {
+                        throw new \RuntimeException('Could not load form file: ' . $xmlFile);
+                    }
 
                     // Check for errors. Form must beloaded before
                     if ($errors = $model->getErrors()) {
@@ -470,7 +481,7 @@ class HtmlView extends BaseHtmlView
     protected function addToolbar($Layout)
     {
         // Get the toolbar object instance
-        $toolbar = Toolbar::getInstance('toolbar');
+        $toolbar = $this->getDocument()->getToolbar();
 
         switch ($Layout) {
             case 'dbcopyj3xconfig':

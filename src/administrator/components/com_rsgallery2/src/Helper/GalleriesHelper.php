@@ -12,7 +12,6 @@ namespace Rsgallery2\Component\Rsgallery2\Administrator\Helper;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Associations;
-use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Filesystem\Path;
 
@@ -87,13 +86,11 @@ class GalleriesHelper
      */
     public static function validateGalleryId($catid, $extension)
     {
-        $galleryTable = Table::getInstance('GalleryTable', '\\Joomla\\Component\\Galleries\\Administrator\\Table\\');
+        $galleryTable = Factory::getApplication()->bootComponent('com_rsgallery2')->getMVCFactory()
+            ->createTable('Gallery', 'Administrator');
 
-        $data              = [];
-        $data['id']        = $catid;
-        $data['extension'] = $extension;
-
-        if (!$galleryTable->load($data)) {
+        // RSG2 galleries have no column 'extension'
+        if (!$galleryTable || !$galleryTable->load((int) $catid)) {
             $catid = 0;
         }
 

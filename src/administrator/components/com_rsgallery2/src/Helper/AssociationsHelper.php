@@ -120,10 +120,9 @@ class AssociationsHelper extends AssociationExtensionHelper
 
         switch ($typeName) {
             case 'rsgallery2':
-                $table = Table::getInstance(
-                    'Rsgallery2Table',
-                    'Rsgallery2\\Component\\Rsgallery2\\Administrator\\Table\\',
-                );
+                // ToDo: there is no Rsgallery2Table (helper not registered in services/provider.php)
+                $table = Factory::getApplication()->bootComponent('com_rsgallery2')->getMVCFactory()
+                    ->createTable('Rsgallery2', 'Administrator');
                 break;
 
             case 'category':

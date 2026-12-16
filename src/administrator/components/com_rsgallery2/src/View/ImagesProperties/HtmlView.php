@@ -112,7 +112,7 @@ class HtmlView extends BaseHtmlView
     protected function addToolbar($Layout)
     {
         // Get the toolbar object instance
-        $toolbar = Toolbar::getInstance('toolbar');
+        $toolbar = $this->getDocument()->getToolbar();
 
         switch ($Layout) {
             case 'yyyRawView':
@@ -135,7 +135,7 @@ class HtmlView extends BaseHtmlView
                 }
 
                 ToolBarHelper::title(Text::_('COM_RSGALLERY2_ADD_IMAGES_PROPERTIES', 'image'));
-                $toolbar = Toolbar::getInstance('toolbar');
+                $toolbar = $this->getDocument()->getToolbar();
 
                 //--- back  -----------------------------------
 
