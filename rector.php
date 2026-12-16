@@ -98,21 +98,22 @@ return static function (RectorConfig $rectorConfig): void {
     /**
      * Refactoring rules for Joomla 5
      */
-    $rectorConfig->sets([
-        // Replace classes replaced in Joomla 6.0
-        __DIR__ . '/vendor/joomla-projects/typehints/rector/joomla_5_0.php',
-    ]);
+     
+    // $rectorConfig->sets([
+        // // Replace classes replaced in Joomla 6.0
+        // __DIR__ . '/vendor/joomla-projects/typehints/rector/joomla_5_0.php',
+    // ]);
 
-    $rectorConfig->rule(ApplicationInputPropertyRector::class);
-    $rectorConfig->rule(CurrentUserInterfaceGetUserRector::class);
-    $rectorConfig->rule(GetDboToGetDatabaseRector::class);
-    $rectorConfig->rule(HtmlViewGetToModelGetRector::class);
-    $rectorConfig->rule(LegacyPropertyManagementGetSetRector::class);
-    $rectorConfig->rule(PluginPropertyToGetterRector::class);
-    $rectorConfig->rule(PluginSubscriberInterfaceRector::class);
-    $rectorConfig->rule(TableGetInstanceRector::class);
-    $rectorConfig->rule(ToolbarHelperToDocumentToolbarRector::class);
-    $rectorConfig->rule(ViewThisTypehintRector::class);
+    // $rectorConfig->rule(ApplicationInputPropertyRector::class);
+    // $rectorConfig->rule(CurrentUserInterfaceGetUserRector::class);
+    // $rectorConfig->rule(GetDboToGetDatabaseRector::class);
+    // $rectorConfig->rule(HtmlViewGetToModelGetRector::class);
+    // $rectorConfig->rule(LegacyPropertyManagementGetSetRector::class);
+    // $rectorConfig->rule(PluginPropertyToGetterRector::class);
+    // $rectorConfig->rule(PluginSubscriberInterfaceRector::class);
+    // $rectorConfig->rule(TableGetInstanceRector::class);
+    // $rectorConfig->rule(ToolbarHelperToDocumentToolbarRector::class);
+    // $rectorConfig->rule(ViewThisTypehintRector::class);
 
     /**
      * Refactoring rules for Joomla 6
