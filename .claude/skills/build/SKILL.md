@@ -28,14 +28,17 @@ Arguments: `$ARGUMENTS`. Argument 1 is the target (default `component`). Argumen
 | `component` | `build.bat` | `src/rsgallery2.xml` (then copied to the admin folder) |
 | `mod_rsg2_gallery` | `build_mod_rsg2_gallery.bat` | `src/modules/mod_rsg2_gallery/mod_rsg2_gallery.xml` |
 | `mod_rsg2_slideshow` | `build_mod_rsg2_slideshow.bat` | `src/modules/mod_rsg2_slideshow/mod_rsg2_slideshow.xml` |
+| `mod_rsg2_dashboard` | `build_mod_rsg2_dashboard.bat` | `src/administrator/components/com_rsgallery2/modules/mod_rsg2_dashboard/mod_rsg2_dashboard.xml` (administrator module, also shipped in the component zip) |
 | `plg_console` | `build_plg_rsg2_console.bat` | `src/plugins/console/rsg2_console/rsg2_console.xml` |
 | `plg_gallery` | `build_plg_rsg2_gallery.bat` | `src/plugins/content/rsg2_gallery/rsg2_gallery.xml` |
 | `plg_webservice` | `build_plg_rsg2_webservice.bat` | `src/plugins/webservices/rsgallery2/rsgallery2.xml` |
-| `all` | each of the six batches above, in this order, with the same flag | all six manifests |
+| `all` | each of the seven batches above, in this order, with the same flag | all seven manifests |
+
+The component zip contains the administrator module `mod_rsg2_dashboard` (component folder `modules/`), and `install_rsg2.php` installs it. Its **separate** build is only needed for installing the module on its own. A change to the module therefore needs a **component** build as well.
 
 With `all`, each extension keeps its **own** version, so the flag raises every version separately. For example, `-s` raises the component from `5.3.3` to `5.3.3.1` and `mod_rsg2_gallery` from `5.0.0.10` to `5.0.0.11`. For `all`:
 - Run the checks in step 2 **once** before the first batch.
-- For `-f`, `-r` and `-m`, ask **once**, showing a table of all six extensions with their current and expected new versions.
+- For `-f`, `-r` and `-m`, ask **once**, showing a table of all seven extensions with their current and expected new versions.
 - Run step 3 and step 4.1 for each batch in turn. If a batch fails, or produces no new zip, **stop** and do not run the remaining batches. Report which builds have already finished.
 - Run steps 4.2 to 4.4 once at the end. The summary is a table with one row per extension: target, old version → new version, and the zip name.
 
@@ -75,10 +78,14 @@ Every mode, `-d` included, also updates `<creationDate>` and the copyright year 
 The batches use relative paths (`pushd ..\..\buildExtension\src`), so they **must** run with `.buildPHP` as the working directory. Use PowerShell:
 
 ```powershell
-Push-Location ..\RSGallery2_J4_Dev\.buildPHP; cmd /c <batch> <mode>; Pop-Location
+cmd /c 'cd /d d:\Entwickl\2026\_gitHub\RSGallery2_J4_Dev\.buildPHP && .\<batch> <mode>'
 ```
 
-Run it from the repo root. If the PHP output shows an error or `exit build...`, stop and report the relevant output lines.
+For example: `cmd /c 'cd /d d:\Entwickl\2026\_gitHub\RSGallery2_J4_Dev\.buildPHP && .\build.bat -s'`. Keep both the `cd /d` inside `cmd` and the `.\` prefix:
+- `cmd` does not reliably take over the PowerShell location, for example after `Push-Location`.
+- `cmd` does not search the current folder for programs here (`NoDefaultCurrentDirectoryInExePath`), so `build.bat` without `.\` fails with "Der Befehl "build.bat" ist entweder falsch geschrieben oder konnte nicht gefunden werden".
+
+A component build takes only a few seconds; use a timeout of about 5 minutes. If the PHP output shows an error or `exit build...`, stop and report the relevant output lines.
 
 ## 4. Checks after the build
 

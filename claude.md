@@ -67,6 +67,7 @@ These batches run bulk file tasks, and many of them **rewrite files in `src/` di
 - `api/components/com_rsgallery2/`: Joomla Web Services API controllers. The routes are registered by `plugins/webservices/rsgallery2`.
 - `media/com_rsgallery2/`: CSS/JS/images, registered through `joomla.asset.json` (Web Asset Manager). JS is split into `backend/`, `site/` and `lib/`.
 - `modules/mod_rsg2_*` and `plugins/content/rsg2_*`: optional display modules and content plugins (galleries, images, slideshow, latest/random).
+- `administrator/components/com_rsgallery2/modules/mod_rsg2_dashboard`: **one** administrator module for the RSG2 dashboard (position `cpanel-rsgallery2`). Its parameter `type` (`statistics`, `latest_galleries`, `latest_images`) selects the sub layout `tmpl/default_<type>.php`. Add new dashboard content as another type, not as another module. The module is shipped inside the component (manifest `<folder>modules</folder>`). `install_rsg2.php` installs or updates it in `postflight` (`installAdminModules()`, with a new `Installer` instance) and uninstalls it with the component. Its own `install_mod.php` places one instance per type on the dashboard: on first install, and on update only when no instance exists at all. The dashboard is reached by the icon behind "RSGallery2" in the admin menu (manifest `<menu><params><dashboard>`). The tile block comes from `presets/rsgallery2.xml` through `addDashboardMenu()` in `install_rsg2.php`.
 - `plugins/console/rsg2_console`: CLI commands. The command classes are in the admin `src/CliCommand/` (config get/set/reset, gallery and image lists).
 - `package/pkg_rsgallery2.xml` + `install_pkg.php`: package manifest that bundles the component and selected extensions. Package building is not in scope yet.
 
@@ -94,10 +95,9 @@ Each part follows standard Joomla 4+ MVC: `src/{Controller,Model,View,Table,Fiel
 
 - Before any changes discuss your ideas and wait for confirmation.
 
-
-
 Roadmap
 
+1. [ ] dashbouard for the component
 1. [ ] check deprecations (for J6)
 2. [ ] Upgrade functions to php 8.4 style
 

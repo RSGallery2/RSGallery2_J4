@@ -4,7 +4,7 @@
 		<element>com_rsgallery2</element>
 		<type>component</type>
 		<version>5.3.4</version>
-		<date>2026-11-??</date>
+		<date>2026-12-16</date>
 		<change>
 			<item>Improved: Upload limits are now shown as table to better distinguish source of limit</item>
 			<item>Improved: Display of galleries (root/parent/child): Sub galleries now in one row with parent</item>
@@ -14,13 +14,15 @@
 			<item>Fixed: Display of root/parent galleries list: Not reachable images </item>
 			<item>Fixed: Display of root/parent galleries list: Pagination was ignored </item>
 			<item>Fixed: Display of parent/child galleries list: Now using recursive fetch of child galleries</item>
+			<item>Fixed: Backend dashboard: wrong dashboard name in manifest and missing language strings</item>
+			<item>Fixed: Backend dashboard: each update added another tile block (dashboard menu module). Duplicates are removed on update</item>
 		</fix>
+		<addition>
+			<item>Added: Dashboard icon behind "RSGallery2" in the admin menu (com_cpanel dashboard of RSGallery2)</item>
+			<item>Added: Administrator module "RSGallery2 - Dashboard" (statistics, latest galleries, latest images): installed/updated/uninstalled together with the component, one instance per type placed on the RSGallery2 dashboard</item>
+		</addition>
 		<note>
 			<item>If no names appear beside the root galleries, set "config"-"J3x root galleries"-"Display gallery name" parameter to yes</item>
-			
-		</note>
-		<note>
-			<item></item>
 		</note>
 	</changelog>
 	<changelog>

@@ -7,7 +7,7 @@
   <authorUrl>https://www.rsgallery2.org</authorUrl>
   <copyright>(c) 2005-2026 RSGallery2 Team</copyright>
   <license>GNU General Public License version 2 or later;</license>
-  <version>5.3.3</version>
+  <version>5.3.4</version>
   <description>COM_RSGALLERY2_XML_DESCRIPTION</description>
   <element>RSGallery2</element>
   <namespace path="src">Rsgallery2\Component\Rsgallery2</namespace>
@@ -30,7 +30,8 @@
   </update>
   <administration>
     <!-- Back-end menu -->
-    <menu img="class:images">RSGallery2</menu>
+    <!-- params/dashboard: dashboard icon behind 'RSGallery2' in the admin menu -->
+    <menu img="class:images">RSGallery2<params><dashboard>rsgallery2</dashboard></params></menu>
     <submenu>
       <menu view="" img="class:home">COM_RSGALLERY2_MENU_CONTROL_PANEL</menu>
       <menu view="galleries" img="class:images">COM_RSGALLERY2_MENU_GALLERIES
@@ -53,6 +54,8 @@
       <folder>helpers</folder>
       <folder>language</folder>
       <folder>layouts</folder>
+      <!-- sources of the dashboard admin modules, installed by install_rsg2.php -->
+      <folder>modules</folder>
       <folder>presets</folder>
       <folder>services</folder>
       <folder>sql</folder>
@@ -66,7 +69,7 @@
     </files>
   </api>
   <dashboards>
-    <dashboard title="COM_RSGALLERY2_MENU_DASHBOARD_XML" icon="icon-images">users</dashboard>
+    <dashboard title="COM_RSGALLERY2_MENU_DASHBOARD_XML" icon="icon-images">rsgallery2</dashboard>
   </dashboards>
   <!-- Front-end files -->
   <files folder="components/com_rsgallery2">

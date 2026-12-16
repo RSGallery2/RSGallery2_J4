@@ -12,11 +12,14 @@
 // namespace Rsgallery2\Component\Rsgallery2;
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Installer\Installer;
 use Joomla\CMS\Installer\InstallerAdapter;
 use Joomla\CMS\Installer\InstallerScript;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
+use Joomla\CMS\Table\Module as ModuleTable;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
 use Joomla\Filesystem\Folder;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -38,6 +41,15 @@ class Com_Rsgallery2InstallerScript extends InstallerScript
 
     protected $minimumPhp = JOOMLA_MINIMUM_PHP; // '8.1.0'
     protected $minimumJoomla = '5.0.0';
+
+    /**
+     * Administrator modules shipped with the component (folder 'modules'
+     * of the component). Installed/updated on component install/update,
+     * uninstalled together with the component
+     *
+     * @since 5.3.4
+     */
+    protected const ADMIN_MODULES = ['mod_rsg2_dashboard'];
 
     protected $actualParams;
     protected $defaultParams;
@@ -68,6 +80,10 @@ class Com_Rsgallery2InstallerScript extends InstallerScript
                 // Informational log only
             }
         }
+
+        // Used by addDashboardMenu() for the title key COM_RSGALLERY2_DASHBOARD_RSGALLERY2_TITLE
+        // (parent::preflight(), which would set it, is not called here)
+        $this->extension = 'rsgallery2';
 
         // when component files are copied
         // $this->rsg2_basePath = JPATH_SITE . '/administrator/components/com_rsgallery2';
@@ -241,7 +257,13 @@ class Com_Rsgallery2InstallerScript extends InstallerScript
     {
         Log::add(Text::_('COM_RSGALLERY2_INSTALLERSCRIPT_UPDATE'), Log::INFO, 'rsg2');
 
-        $this->addDashboardMenu('rsgallery2', 'rsgallery2');
+        // Formerly each update added another dashboard module -> keep only one
+        $this->removeDuplicateDashboardMenus('rsgallery2');
+
+        // Create the dashboard module only once
+        if (!$this->isDashboardMenuExisting('rsgallery2')) {
+            $this->addDashboardMenu('rsgallery2', 'rsgallery2');
+        }
 
         Log::add(Text::_('exit update'), Log::INFO, 'rsg2');
 
@@ -293,6 +315,11 @@ class Com_Rsgallery2InstallerScript extends InstallerScript
 
                 $installMsg = $this->installMessage($type);
 
+                //--- dashboard admin modules ----------------------------------------------
+
+                Log::add('post->install: install admin modules', Log::INFO, 'rsg2');
+                $this->installAdminModules();
+
                 Log::add('post->install: finished', Log::INFO, 'rsg2');
 
                 break;
@@ -343,11 +370,20 @@ class Com_Rsgallery2InstallerScript extends InstallerScript
                 Log::add('post->update: install message', Log::INFO, 'rsg2');
                 $installMsg = $this->installMessage($type);
 
+                //--- dashboard admin modules ----------------------------------------------
+
+                Log::add('post->update: install/update admin modules', Log::INFO, 'rsg2');
+                $this->installAdminModules();
+
                 Log::add('post->update: finished', Log::INFO, 'rsg2');
 
                 break;
 
             case 'uninstall':
+                // Admin modules depend on component classes -> remove them too
+                Log::add('post->uninstall: uninstall admin modules', Log::INFO, 'rsg2');
+                $this->uninstallAdminModules();
+
                 $outText = 'Uninstall of RSG2 finished. <br>'
                     . 'Configuration was deleted. <br>'
                     . 'Galleries and images table may still exist';
@@ -434,6 +470,168 @@ class Com_Rsgallery2InstallerScript extends InstallerScript
 //
 //        return true;
 //    }
+
+    /**
+     * Installs (or updates) the administrator modules from the component folder
+     * 'modules'. On first install each module places itself on the RSG2
+     * dashboard (see install_mod.php of the module). A failing module install
+     * is logged and shown as warning but does not stop the component install.
+     *
+     * @return  void
+     *
+     * @since 5.3.4
+     */
+    protected function installAdminModules(): void
+    {
+        $app = Factory::getApplication();
+
+        foreach (self::ADMIN_MODULES as $module) {
+            $path = JPATH_ADMINISTRATOR . '/components/com_rsgallery2/modules/' . $module;
+
+            if (!is_dir($path)) {
+                Log::add('installAdminModules: source folder missing: ' . $path, Log::WARNING, 'rsg2');
+                continue;
+            }
+
+            try {
+                // New instance: Installer::getInstance() is still busy with the component
+                $installer = new Installer();
+                $installer->setDatabase(Factory::getContainer()->get(DatabaseInterface::class));
+
+                if ($installer->install($path)) {
+                    Log::add('installAdminModules: installed ' . $module, Log::INFO, 'rsg2');
+                } else {
+                    Log::add('installAdminModules: install failed ' . $module, Log::WARNING, 'rsg2');
+                    $app->enqueueMessage('RSGallery2: install of admin module ' . $module . ' failed', 'warning');
+                }
+            } catch (\Throwable $e) {
+                Log::add('installAdminModules: ' . $module . ': ' . $e->getMessage(), Log::WARNING, 'rsg2');
+                $app->enqueueMessage('RSGallery2: install of admin module ' . $module . ' failed: ' . $e->getMessage(), 'warning');
+            }
+        }
+    }
+
+    /**
+     * Uninstalls the administrator modules shipped with the component
+     *
+     * @return  void
+     *
+     * @since 5.3.4
+     */
+    protected function uninstallAdminModules(): void
+    {
+        try {
+            $db    = Factory::getContainer()->get(DatabaseInterface::class);
+            $query = $db->createQuery()
+                ->select($db->quoteName(['extension_id', 'element']))
+                ->from($db->quoteName('#__extensions'))
+                ->where($db->quoteName('type') . ' = ' . $db->quote('module'))
+                ->where($db->quoteName('client_id') . ' = 1')
+                ->whereIn($db->quoteName('element'), self::ADMIN_MODULES, ParameterType::STRING);
+
+            $modules = $db->setQuery($query)->loadObjectList();
+
+            foreach ($modules as $module) {
+                $installer = new Installer();
+                $installer->setDatabase($db);
+
+                if ($installer->uninstall('module', (int) $module->extension_id)) {
+                    Log::add('uninstallAdminModules: uninstalled ' . $module->element, Log::INFO, 'rsg2');
+                } else {
+                    Log::add('uninstallAdminModules: uninstall failed ' . $module->element, Log::WARNING, 'rsg2');
+                }
+            }
+        } catch (\Throwable $e) {
+            Log::add('uninstallAdminModules: ' . $e->getMessage(), Log::WARNING, 'rsg2');
+        }
+    }
+
+    /**
+     * Removes duplicate dashboard menu modules (mod_submenu in position
+     * 'cpanel-<dashboard>'), created by former updates. One module is kept:
+     * the oldest published one, or the oldest at all when none is published.
+     * Deleting through the module table also removes the asset entry, the
+     * menu assignment (#__modules_menu) is deleted separately.
+     *
+     * @param   string  $dashboard  The name of the dashboard
+     *
+     * @return  void
+     *
+     * @since 5.3.4
+     */
+    protected function removeDuplicateDashboardMenus(string $dashboard): void
+    {
+        try {
+            $db    = Factory::getContainer()->get(DatabaseInterface::class);
+            $query = $db->createQuery()
+                ->select($db->quoteName('id'))
+                ->from($db->quoteName('#__modules'))
+                ->where($db->quoteName('module') . ' = ' . $db->quote('mod_submenu'))
+                ->where($db->quoteName('client_id') . ' = 1')
+                ->where($db->quoteName('position') . ' = ' . $db->quote('cpanel-' . $dashboard))
+                // published first, then oldest
+                ->order('(' . $db->quoteName('published') . ' = 1) DESC')
+                ->order($db->quoteName('id') . ' ASC');
+
+            $ids = $db->setQuery($query)->loadColumn();
+
+            if (\count($ids) < 2) {
+                return;
+            }
+
+            $keepId = (int) array_shift($ids);
+            $table  = new ModuleTable($db);
+
+            foreach ($ids as $id) {
+                $id = (int) $id;
+
+                if (!$table->delete($id)) {
+                    Log::add('removeDuplicateDashboardMenus: delete failed id: ' . $id, Log::WARNING, 'rsg2');
+                    continue;
+                }
+
+                $query = $db->createQuery()
+                    ->delete($db->quoteName('#__modules_menu'))
+                    ->where($db->quoteName('moduleid') . ' = ' . $id);
+                $db->setQuery($query)->execute();
+            }
+
+            Log::add('removeDuplicateDashboardMenus: kept id ' . $keepId . ', removed ' . implode(', ', $ids), Log::INFO, 'rsg2');
+        } catch (\Throwable $e) {
+            Log::add('removeDuplicateDashboardMenus: ' . $e->getMessage(), Log::WARNING, 'rsg2');
+        }
+    }
+
+    /**
+     * Checks if the dashboard menu module (mod_submenu in position 'cpanel-<dashboard>')
+     * already exists. Unpublished or trashed modules count as existing.
+     *
+     * @param   string  $dashboard  The name of the dashboard
+     *
+     * @return  bool  True when at least one module exists
+     *
+     * @since 5.3.4
+     */
+    protected function isDashboardMenuExisting(string $dashboard): bool
+    {
+        $isExisting = false;
+
+        try {
+            $db    = Factory::getContainer()->get(DatabaseInterface::class);
+            $query = $db->createQuery()
+                ->select('COUNT(*)')
+                ->from($db->quoteName('#__modules'))
+                ->where($db->quoteName('module') . ' = ' . $db->quote('mod_submenu'))
+                ->where($db->quoteName('client_id') . ' = 1')
+                ->where($db->quoteName('position') . ' = ' . $db->quote('cpanel-' . $dashboard));
+
+            $isExisting = (int) $db->setQuery($query)->loadResult() > 0;
+        } catch (\RuntimeException $e) {
+            Log::add('isDashboardMenuExisting: ' . $e->getMessage(), Log::WARNING, 'rsg2');
+        }
+
+        return $isExisting;
+    }
 
     /**
      * InitGalleryTree

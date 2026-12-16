@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="administrator" method="upgrade">
+    <name>mod_rsg2_dashboard</name>
+    <author>RSGallery2 Team</author>
+    <creationDate>2026.12.16</creationDate>
+    <copyright>(c) 2026-2026 RSGallery2 Team</copyright>
+    <license>GNU General Public License version 2 or later;</license>
+    <authorEmail>team2@rsgallery2.org</authorEmail>
+    <authorUrl>https://www.rsgallery2.org</authorUrl>
+    <version>5.0.0.1</version>
+    <description>MOD_RSG2_DASHBOARD_XML_DESCRIPTION</description>
+    <namespace path="src">Rsgallery2\Module\Rsg2_dashboard</namespace>
+    <scriptfile>install_mod.php</scriptfile>
+    <files>
+        <folder module="mod_rsg2_dashboard">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="type"
+                    type="list"
+                    label="MOD_RSG2_DASHBOARD_FIELD_TYPE_LABEL"
+                    default="statistics"
+                    validate="options"
+                >
+                    <option value="statistics">MOD_RSG2_DASHBOARD_TYPE_STATISTICS</option>
+                    <option value="latest_galleries">MOD_RSG2_DASHBOARD_TYPE_LATEST_GALLERIES</option>
+                    <option value="latest_images">MOD_RSG2_DASHBOARD_TYPE_LATEST_IMAGES</option>
+                </field>
+                <field
+                    name="count"
+                    type="number"
+                    label="MOD_RSG2_DASHBOARD_FIELD_COUNT_LABEL"
+                    default="5"
+                    filter="integer"
+                    min="1"
+                    validate="number"
+                    showon="type:latest_galleries,latest_images"
+                />
+                <field
+                    name="show_thumbs"
+                    type="radio"
+                    label="MOD_RSG2_DASHBOARD_FIELD_SHOW_THUMBS_LABEL"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    filter="integer"
+                    showon="type:latest_images"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+            <fieldset name="advanced">
+                <field
+                    name="moduleclass_sfx"
+                    type="textarea"
+                    label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+                    rows="3"
+                    validate="CssIdentifier"
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
