@@ -21,15 +21,8 @@ joomla/
 vendor/
 
 # build and clean code
-
-.buildPHP/
-# .buildPHP/*.log
-# .buildPHP/*.*.log
-# .buildPHP/Translations/.idea/
-
+# symlinks to ../RSGallery2_J4_Dev/... (no trailing '/': a symlink is not matched by 'dir/')
+.buildPHP
 .cleanPHP
-# .cleanPHP/*.log
-# .cleanPHP/*.*.log
-
-.packages/
+.packages
 
