@@ -409,7 +409,7 @@ function htmlStars($idx, $average, $lastRating)
     $html = [];
 
     $intAvg = (int) floor($average);
-    $avgRem = ((double) $average) - $intAvg; // reminder
+    $avgRem = ((float) $average) - $intAvg; // reminder
 
     $isSelected = "";
     if ($lastRating > 0 && ($lastRating - 1) == $idx) {

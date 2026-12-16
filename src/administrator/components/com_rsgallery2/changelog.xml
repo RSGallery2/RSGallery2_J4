@@ -8,6 +8,7 @@
 		<change>
 			<item>Improved: Upgrade to PHP 8.4: explicit nullable parameter types (?MVCFactoryInterface $factory = null) in controllers and models. Removes the PHP 8.4 deprecation message "Implicitly marking parameter $factory as nullable is deprecated" (e.g. in the RSG2 console)</item>
 			<item>Improved: Upgrade to PHP 8.4: install scripts of the RSG2 modules and content plugins declare their properties. Removes the deprecation message "Creation of dynamic property ...InstallerScript::$minimumJoomla is deprecated" on install</item>
+			<item>Improved: Preparation for PHP 8.5: (float) instead of deprecated (double) cast in the slide page layouts</item>
 		</change>
 		<fix>
 			<item>Fixed: Changelog display: PHP warning 'Undefined array key "item"' for a changelog section without items. Empty sections are no longer shown</item>
