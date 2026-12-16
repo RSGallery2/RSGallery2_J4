@@ -687,7 +687,7 @@ class Com_Rsgallery2InstallerScript extends InstallerScript
                     Log::add('initGalleryTree: Failed writing tree root item into gallery database', Log::INFO, 'rsg2');
                 }
             }
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             Log::add(
                 Text::_('Exception in initGalleryTree: ') . $e->getMessage(),
                 Log::INFO,
@@ -731,7 +731,7 @@ class Com_Rsgallery2InstallerScript extends InstallerScript
             Log::add('installMessage: create message', Log::INFO, 'rsg2');
 
             $installMsg = $InstallMessageHelper->installMessageText($type);
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             Log::add(
                 Text::_('Exception in installMessage: ') . $e->getMessage(),
                 Log::INFO,

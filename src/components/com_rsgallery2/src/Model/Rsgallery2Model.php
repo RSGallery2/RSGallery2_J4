@@ -11,7 +11,6 @@
 namespace Rsgallery2\Component\Rsgallery2\Site\Model;
 
 
-use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
@@ -64,11 +63,11 @@ class Rsgallery2Model extends BaseDatabaseModel
                 $data = $db->loadObject();
 
                 if (empty($data)) {
-                    throw new Exception(Text::_('COM_RSGALLERY2_ERROR_RSGALLERY2_NOT_FOUND'), 404);
+                    throw new \Exception(Text::_('COM_RSGALLERY2_ERROR_RSGALLERY2_NOT_FOUND'), 404);
                 }
 
                 $this->_item[$pk] = $data;
-            } catch (Exception $e) {
+            } catch (\Exception $e) {
                 $this->setError($e);
                 $this->_item[$pk] = false;
             }

@@ -46,7 +46,7 @@ class ImagesModel extends ListModel
      *
      * @since   5.0
      */
-    public function __construct($config = [], MVCFactoryInterface $factory = null)
+    public function __construct($config = [], ?MVCFactoryInterface $factory = null)
     {
         //  which fields are needed for filter function
         if (empty($config['filter_fields']))

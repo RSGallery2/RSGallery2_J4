@@ -14,6 +14,7 @@ use Joomla\CMS\Association\AssociationServiceInterface;
 use Joomla\CMS\Categories\CategoryServiceInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Associations;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\CMS\Table\Table;
@@ -39,7 +40,7 @@ class GalleriesModel extends ListModel
      *
      * @since   5.1.0
      */
-    public function __construct($config = [], MVCFactoryInterface $factory = null)
+    public function __construct($config = [], ?MVCFactoryInterface $factory = null)
     {
         //  which fields are needed for filter function
         if (empty($config['filter_fields'])) {
@@ -70,6 +71,12 @@ class GalleriesModel extends ListModel
         }
 
         parent::__construct($config, $factory);
+    }
+
+
+    public function rebuild() {
+
+        throw new \RuntimeException(Text::_('Rebuild is not implemented yet '));
     }
 
     /**

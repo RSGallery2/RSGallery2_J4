@@ -103,7 +103,7 @@ class PlgContentRsg2_image extends CMSPlugin implements \Joomla\Event\Subscriber
                 $this->_replacer(...),
                 (string) $article->text,
             );
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             $msg = Text::_('PLG_CONTENT_RSG2_IMAGE') . ' Error (01): ' . $e->getMessage();
             $app = Factory::getApplication();
             $app->enqueueMessage($msg, 'error');
@@ -282,7 +282,7 @@ class PlgContentRsg2_image extends CMSPlugin implements \Joomla\Event\Subscriber
              * /**/
 
             return $content_output;
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             $msg = Text::_('PLG_CONTENT_RSGALLERY2_GALLERYDISPLAY') . ' Error (02): ' . $e->getMessage();
             $app = Factory::getApplication();
             $app->enqueueMessage($msg, 'error');

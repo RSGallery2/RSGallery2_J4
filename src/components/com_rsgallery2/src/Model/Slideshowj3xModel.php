@@ -101,7 +101,7 @@ class SlideshowJ3xModel extends Galleryj3xModel
      *
      * @since   1.6
      *
-    * public function __construct($config = array(), MVCFactoryInterface $factory = null)
+    * public function __construct($config = array(), ?MVCFactoryInterface $factory = null)
     * {
         * if (empty($config['filter_fields'])) {
             * $config['filter_fields'] = array(

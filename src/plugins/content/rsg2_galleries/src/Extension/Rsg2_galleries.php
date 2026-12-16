@@ -10,6 +10,8 @@ namespace Rsgallery2\Plugin\Content\Rsg2_galleries\Extension;
  * @license        GNU General Public License version 2 or later
  */
 
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Event\Event;
 use Joomla\Event\EventInterface;
@@ -127,7 +129,7 @@ class Rsg2_galleries extends CMSPlugin implements SubscriberInterface
             }
             // only needed when exchange the complete article ?
             // $event->stopPropagation();
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             $msg = Text::_('PLG_CONTENT_RSG2_GALLERIES') . ' getRsg2_galleriesDisplay: ' . ' Error (01): ' . $e->getMessage();
             $app = Factory::getApplication();
             $app->enqueueMessage($msg, 'error');
@@ -171,7 +173,7 @@ class Rsg2_galleries extends CMSPlugin implements SubscriberInterface
                     $usrParams->set($name, $value);
                 }
             }
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             $msg = Text::_('PLG_CONTENT_RSG2_GALLERIES' . 'extractUserParams: "') . $usrString . '" Error (01): ' . $e->getMessage();
             $app = Factory::getApplication();
             $app->enqueueMessage($msg, 'error');

@@ -21,6 +21,20 @@ use Joomla\CMS\Log\Log;
 class mod_rsg2_imagesInstallerScript
 {
     /**
+     * Minimum Joomla version required to install the extension
+     *
+     * @var  string
+     */
+    protected $minimumJoomla;
+
+    /**
+     * Minimum PHP version required to install the extension
+     *
+     * @var  string
+     */
+    protected $minimumPhp;
+
+    /**
      * Extension script constructor.
      *
      * @return  void

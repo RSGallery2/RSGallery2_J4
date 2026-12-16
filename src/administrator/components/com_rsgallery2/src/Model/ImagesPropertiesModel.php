@@ -34,7 +34,7 @@ class ImagesPropertiesModel extends ListModel // ToDo: ? extends BaseDatabaseMod
      * @param   MVCFactoryInterface  $factory  The factory.
      *
      * @since   5.1.0     */
-    public function __construct($config = [], MVCFactoryInterface $factory = null)
+    public function __construct($config = [], ?MVCFactoryInterface $factory = null)
     {
         /**
         //  which fields are needed for filter function

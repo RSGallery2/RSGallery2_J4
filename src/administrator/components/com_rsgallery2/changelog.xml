@@ -3,6 +3,20 @@
 	<changelog>
 		<element>com_rsgallery2</element>
 		<type>component</type>
+		<version>5.3.5</version>
+		<date>2026-12-??</date>
+		<change>
+			<item>Improved: Upgrade to PHP 8.4: explicit nullable parameter types (?MVCFactoryInterface $factory = null) in controllers and models. Removes the PHP 8.4 deprecation message "Implicitly marking parameter $factory as nullable is deprecated" (e.g. in the RSG2 console)</item>
+			<item>Improved: Upgrade to PHP 8.4: install scripts of the RSG2 modules and content plugins declare their properties. Removes the deprecation message "Creation of dynamic property ...InstallerScript::$minimumJoomla is deprecated" on install</item>
+		</change>
+		<fix>
+			<item>Fixed: Changelog display: PHP warning 'Undefined array key "item"' for a changelog section without items. Empty sections are no longer shown</item>
+			<item>Fixed: Missing 'use' imports: config J3x controller (FormController, class could not be loaded), galleries and images controller, slideshow module helper and the content plugins (Exception, Text, Factory: errors were not caught/reported)</item>
+		</fix>
+	</changelog>
+	<changelog>
+		<element>com_rsgallery2</element>
+		<type>component</type>
 		<version>5.3.4</version>
 		<date>2026-12-16</date>
 		<change>

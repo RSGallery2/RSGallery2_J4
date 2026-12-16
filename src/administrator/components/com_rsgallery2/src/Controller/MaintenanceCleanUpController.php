@@ -43,7 +43,7 @@ class MaintenanceCleanUpController extends BaseController
      * @param   Input                $input    Input
      *
      * @since   5.1.0     *
-     * public function __construct($config = [], MVCFactoryInterface $factory = null, $app = null, $input = null)
+     * public function __construct($config = [], ?MVCFactoryInterface $factory = null, $app = null, $input = null)
      * {
      * parent::__construct($config, $factory, $app, $input);
      *

@@ -10,30 +10,18 @@
 
 namespace Rsgallery2\Component\Rsgallery2\Administrator\Controller;
 
-use Joomla\Input\Input;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\Controller\AdminController;
+use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
+use Joomla\Input\Input;
 use Rsgallery2\Component\Rsgallery2\Administrator\Model\ConfigJ3xRawModel;
 use Rsgallery2\Component\Rsgallery2\Administrator\Model\ConfigRawModel;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 // phpcs:enable PSR1.Files.SideEffects
-
-/**
-global $Rsg2DebugActive;
-
-if ($Rsg2DebugActive)
-{
-    // Include the Jog class.
-
-    // identify active file
-    Log::add('==> ctrl.config.php ');
-}
-/**/
 
 class ConfigJ3xController extends FormController // FormController for function save
 {
@@ -45,10 +33,11 @@ class ConfigJ3xController extends FormController // FormController for function 
      *                                         'view_path' (this list is not meant to be comprehensive).
      * @param   MVCFactoryInterface  $factory  The factory.
      * @param   CMSApplication       $app      The JApplication for the dispatcher
-     * @param   Input              $input    Input
+     * @param   Input                $input    Input
      *
-     * @since   5.1.0     */
-    public function __construct($config = [], MVCFactoryInterface $factory = null, $app = null, $input = null)
+     * @since   5.1.0
+     */
+    public function __construct($config = [], ?MVCFactoryInterface $factory = null, $app = null, $input = null)
     {
         parent::__construct($config, $factory, $app, $input);
     }
@@ -63,13 +52,14 @@ class ConfigJ3xController extends FormController // FormController for function 
      *
      * @return mixed
      *
-     * @since  5.1.0     */
+     * @since  5.1.0
+     */
     /**
-    public function getModel($name = 'Config', $prefix = 'Administrator', $config = array('ignore_request' => true))
-    {
-        return parent::getModel($name, $prefix, $config);
-    }
-    /**/
+     * public function getModel($name = 'Config', $prefix = 'Administrator', $config = array('ignore_request' => true))
+     * {
+     * return parent::getModel($name, $prefix, $config);
+     * }
+     * /**/
 
     /*
         $params = ComponentHelper::getParams('com_rsgallery2');
@@ -99,8 +89,9 @@ class ConfigJ3xController extends FormController // FormController for function 
      *
      * @return bool
      *
-     * @since  5.1.0     */
-    public function cancel_rawView($key = null)
+     * @since  5.1.0
+     */
+    public function cancel_rawView($key = null): bool
     {
         $this->checkToken();
 
@@ -117,7 +108,8 @@ class ConfigJ3xController extends FormController // FormController for function 
      *
      * @return bool
      *
-     * @since  5.1.0     */
+     * @since  5.1.0
+     */
     public function cancel_rawEdit($key = null)
     {
         $this->checkToken();
@@ -135,7 +127,8 @@ class ConfigJ3xController extends FormController // FormController for function 
      *
      * @return bool
      *
-     * @since  5.1.0     */
+     * @since  5.1.0
+     */
     public function cancel($key = null)
     {
         $this->checkToken();
@@ -149,7 +142,8 @@ class ConfigJ3xController extends FormController // FormController for function 
     /**
      * Save changes in raw edit view value by value
      *
-     * @since 5.1.0     */
+     * @since 5.1.0
+     */
     public function apply_rawEdit()
     {
         $msg     = null;
@@ -186,7 +180,8 @@ class ConfigJ3xController extends FormController // FormController for function 
     /**
      * Save changes in raw edit view value by value
      *
-     * @since 5.1.0     */
+     * @since 5.1.0
+     */
     public function save_rawEdit()
     {
         $this->checkToken();
@@ -223,42 +218,42 @@ class ConfigJ3xController extends FormController // FormController for function 
      *
      * @since 4.3
      *
-    public function reset2default()
-    {
-    $this->checkToken();
-
-        $msg     = "reset2default: " . '<br>';
-        $msgType = 'notice';
-
-    $this->checkToken();
-
-        // Access check
-        $canAdmin = Factory::getUser()->authorise('core.edit', 'com_rsgallery2');
-        if (!$canAdmin) {
-            $msg = $msg . Text::_('JERROR_ALERTNOAUTHOR');
-            $msgType = 'warning';
-            // replace newlines with html line breaks.
-            $msg = nl2br ($msg);
-        } else {
-            $model = $this->getModel('ConfigRaw');
-
-            $isSaved = $model->reset2default();
-
-            $msg  = "Reset configuration to default values ";
-            if ($isSaved)
-            {
-                $msg .= "successful";
-            }
-            else
-            {
-                $msg .= "failed !!!";
-            }
-        }
-
-        $link = 'index.php?option=com_rsgallery2&view=maintenance';
-        $this->setRedirect($link, $msg, $msgType);
-    }
-    /**/
+     * public function reset2default()
+     * {
+     * $this->checkToken();
+     *
+     * $msg     = "reset2default: " . '<br>';
+     * $msgType = 'notice';
+     *
+     * $this->checkToken();
+     *
+     * // Access check
+     * $canAdmin = Factory::getUser()->authorise('core.edit', 'com_rsgallery2');
+     * if (!$canAdmin) {
+     * $msg = $msg . Text::_('JERROR_ALERTNOAUTHOR');
+     * $msgType = 'warning';
+     * // replace newlines with html line breaks.
+     * $msg = nl2br ($msg);
+     * } else {
+     * $model = $this->getModel('ConfigRaw');
+     *
+     * $isSaved = $model->reset2default();
+     *
+     * $msg  = "Reset configuration to default values ";
+     * if ($isSaved)
+     * {
+     * $msg .= "successful";
+     * }
+     * else
+     * {
+     * $msg .= "failed !!!";
+     * }
+     * }
+     *
+     * $link = 'index.php?option=com_rsgallery2&view=maintenance';
+     * $this->setRedirect($link, $msg, $msgType);
+     * }
+     * /**/
 
     /**
      * Standard save of configuration

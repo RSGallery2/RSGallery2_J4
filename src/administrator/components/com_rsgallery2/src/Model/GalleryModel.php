@@ -66,7 +66,7 @@ class GalleryModel extends AdminModel
      *
      * @see     \Joomla\CMS\MVC\Model\BaseDatabaseModel
      * @since   5.1.0     *
-    public function __construct($config = [], MVCFactoryInterface $factory = null)
+    public function __construct($config = [], ?MVCFactoryInterface $factory = null)
     {
         $extension = Factory::getApplication()->input->get('extension', 'com_rsgallery2');
         $this->typeAlias = $extension . '.category';

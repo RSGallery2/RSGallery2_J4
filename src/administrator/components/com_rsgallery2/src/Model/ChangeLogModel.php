@@ -242,10 +242,16 @@ class ChangeLogModel
 
             // valid item
             if (!empty($sectionTitle)) {
-                $items = $value['item'];
+                // section may be empty (no or empty <item>)
+                $items = \is_array($value) ? ($value['item'] ?? []) : [];
 
-                // item texts
-                $sectionDtaList = self::changeLogSectionData2Html($items);
+                if (empty($items)) {
+                    // no row for an empty section
+                    $sectionTitle = '';
+                } else {
+                    // item texts
+                    $sectionDtaList = self::changeLogSectionData2Html($items);
+                }
             }
 
             //--- create row ----------------------------------------------

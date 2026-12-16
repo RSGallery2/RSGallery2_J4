@@ -38,7 +38,7 @@ class DisplayController extends BaseController
      * @param   Input              $input    Input
      *
      * @since   5.1.0     */
-    public function __construct($config = [], MVCFactoryInterface $factory = null, $app = null, $input = null)
+    public function __construct($config = [], ?MVCFactoryInterface $factory = null, $app = null, $input = null)
     {
         parent::__construct($config, $factory, $app, $input);
     }
@@ -54,7 +54,7 @@ class DisplayController extends BaseController
 //     *
 //     * @since __BUMP_VERSION__
 //     */
-//    public function __construct($config = array(), MVCFactoryInterface $factory = null, $app = null, $input = null)
+//    public function __construct($config = array(), ?MVCFactoryInterface $factory = null, $app = null, $input = null)
 //    {
 //        // Contact frontpage Editor contacts proxying:
 //        $input = Factory::getApplication()->input;
@@ -66,7 +66,7 @@ class DisplayController extends BaseController
 //
 //        parent::__construct($config, $factory, $app, $input);
 //    }
-//    public function __construct($config = array(), MVCFactoryInterface $factory = null, $app = null, $input = null)
+//    public function __construct($config = array(), ?MVCFactoryInterface $factory = null, $app = null, $input = null)
 //    {
 //        $config['base_path'] = JPATH_COMPONENT_ADMINISTRATOR;
 //

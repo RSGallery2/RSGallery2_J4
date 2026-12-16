@@ -457,7 +457,7 @@ class Rsg2_slideshowHelper implements DatabaseAwareInterface
                 // Add image paths, image params ...
                 $data = $this->galleryModel->AddLayoutData($images);
             }
-        } catch (RuntimeException $e) {
+        } catch (\RuntimeException $e) {
             // ToDo: Message more explicit
             Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
         }
