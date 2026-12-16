@@ -19,3 +19,17 @@
 # J-rector files
 joomla/
 vendor/
+
+# build and clean code
+
+.buildPHP/
+# .buildPHP/*.log
+# .buildPHP/*.*.log
+# .buildPHP/Translations/.idea/
+
+.cleanPHP
+# .cleanPHP/*.log
+# .cleanPHP/*.*.log
+
+.packages/
+
