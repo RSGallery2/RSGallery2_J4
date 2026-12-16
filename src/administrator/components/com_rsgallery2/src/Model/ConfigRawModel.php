@@ -16,6 +16,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\BaseModel;
 use Joomla\CMS\Table\Table;
 use Joomla\CMS\Filter\InputFilter;
+use Joomla\Database\DatabaseInterface;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -64,7 +65,7 @@ class ConfigRawModel extends BaseModel
 
         //$row = $this->getTable();
         $Rsg2Id = ComponentHelper::getComponent('com_rsgallery2')->id;
-        $db = \Joomla\CMS\Factory::getDbo();
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
         $table = new \Joomla\CMS\Table\extension($db);
         // Load the previous Data
         if (!$table->load($Rsg2Id)) {
@@ -254,7 +255,7 @@ class ConfigRawModel extends BaseModel
 
         // Save the parameters
         $componentid = ComponentHelper::getComponent('com_rsgallery2')->id;
-        $db = \Joomla\CMS\Factory::getDbo();
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
         $table = new \Joomla\CMS\Table\extension($db);
         $table->load($componentid);
         $table->bind(['params' => $params->toString()]);

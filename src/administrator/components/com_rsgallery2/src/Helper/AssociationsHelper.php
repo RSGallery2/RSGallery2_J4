@@ -11,8 +11,10 @@
 namespace Rsgallery2\Component\Rsgallery2\Administrator\Helper;
 
 use Joomla\CMS\Association\AssociationExtensionHelper;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Associations;
 use Joomla\CMS\Table\Table;
+use Joomla\Database\DatabaseInterface;
 use Rsgallery2\Component\Rsgallery2\Site\Helper\AssociationHelper;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -125,7 +127,7 @@ class AssociationsHelper extends AssociationExtensionHelper
                 break;
 
             case 'category':
-                $db = \Joomla\CMS\Factory::getDbo();
+                $db = Factory::getContainer()->get(DatabaseInterface::class);
                 $table = new \Joomla\CMS\Table\Category($db);
                 break;
         }

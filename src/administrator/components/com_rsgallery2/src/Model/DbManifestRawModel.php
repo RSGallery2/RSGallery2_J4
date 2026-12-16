@@ -16,6 +16,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\BaseModel;
 use Joomla\CMS\Table\Table;
 use Joomla\CMS\Filter\InputFilter;
+use Joomla\Database\DatabaseInterface;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\ManifestHelper;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -74,12 +75,12 @@ class DbManifestRawModel extends BaseModel
 			    {
 					// Only existing will be overwritten
 					foreach ($oManifest as $key => $origValue) {
-						
-						// in put value is set  
+
+						// in put value is set
 						if (!empty($data[$key])) {
-							
+
 							$newValue = $data[$key];
-							
+
 							// Update necessary
 							if ($oManifest[$key] != $newValue)
 							{
@@ -268,7 +269,7 @@ class DbManifestRawModel extends BaseModel
 
         // Save the parameters
         $componentid = ComponentHelper::getComponent('com_rsgallery2')->id;
-        $db = \Joomla\CMS\Factory::getDbo();
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
         $table = new \Joomla\CMS\Table\extension($db);
         $table->load($componentid);
         $table->bind(['params' => $params->toString()]);

@@ -1,5 +1,6 @@
 <?php
 
+
 /**
  * @package        RSGallery2
  * @subpackage     com_rsgallery2
@@ -17,7 +18,6 @@ use Joomla\CMS\Pagination\Pagination;
 use Joomla\Database\DatabaseAwareInterface;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Registry\Registry;
-
 use Rsgallery2\Component\Rsgallery2\Site\Model\Galleryj3xModel;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -27,7 +27,7 @@ use Rsgallery2\Component\Rsgallery2\Site\Model\Galleryj3xModel;
 /**
  * Helper for mod_rsg2_gallery
  *
-     * @since      5.1.0
+ * @since      5.1.0
  */
 class Rsg2_galleryHelper implements DatabaseAwareInterface
 {
@@ -337,7 +337,7 @@ class Rsg2_galleryHelper implements DatabaseAwareInterface
 //        $limit = 5; // Oder aus $params laden
 //
 //        // Datenbank-Abfrage mit Limit
-//        $db = Factory::getDbo();
+//        $db = Factory::getContainer()->get(DatabaseInterface::class);
 //        $query = $db->createQuery()->select('*')->from('#__content');
 //        $items = $db->setQuery($query, $limitstart, $limit)->loadObjectList();
 //
