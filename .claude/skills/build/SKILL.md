@@ -1,7 +1,7 @@
 ---
 name: build
-description: Build an installable RSGallery2 zip (component, a module or a plugin) with the .buildPHP batches, including the duplicate-file checks before and after the build.
-argument-hint: "[target] [-d|-s|-f|-r|-m]"
+description: Build installable RSGallery2 zips (component, a module, a plugin, or all of them) with the .buildPHP batches, including the duplicate-file checks before and after the build.
+argument-hint: "[target|all] [-d|-s|-f|-r|-m]"
 disable-model-invocation: true
 ---
 
@@ -31,6 +31,13 @@ Arguments: `$ARGUMENTS`. Argument 1 is the target (default `component`). Argumen
 | `plg_console` | `build_plg_rsg2_console.bat` | `src/plugins/console/rsg2_console/rsg2_console.xml` |
 | `plg_gallery` | `build_plg_rsg2_gallery.bat` | `src/plugins/content/rsg2_gallery/rsg2_gallery.xml` |
 | `plg_webservice` | `build_plg_rsg2_webservice.bat` | `src/plugins/webservices/rsgallery2/rsgallery2.xml` |
+| `all` | each of the six batches above, in this order, with the same flag | all six manifests |
+
+With `all`, each extension keeps its **own** version, so the flag raises every version separately. For example, `-s` raises the component from `5.3.3` to `5.3.3.1` and `mod_rsg2_gallery` from `5.0.0.10` to `5.0.0.11`. For `all`:
+- Run the checks in step 2 **once** before the first batch.
+- For `-f`, `-r` and `-m`, ask **once**, showing a table of all six extensions with their current and expected new versions.
+- Run step 3 and step 4.1 for each batch in turn. If a batch fails, or produces no new zip, **stop** and do not run the remaining batches. Report which builds have already finished.
+- Run steps 4.2 to 4.4 once at the end. The summary is a table with one row per extension: target, old version → new version, and the zip name.
 
 **The package build (`pkg_rsgallery2`, `build_package.bat`) is not in scope yet.** If the user asks for it, say so and do not run it.
 
