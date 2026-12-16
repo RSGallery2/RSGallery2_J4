@@ -106,8 +106,9 @@ class ImageModel extends AdminModel
             $rsgConfig        = ComponentHelper::getParams('com_rsgallery2');
             $use_j3x_location = $rsgConfig->get('useJ3xOldPaths');
 
-            /* @var ImageFileModel $imgFileModel */
-            $imgFileModel = $this->getInstance('imageFile', 'RSGallery2Model');
+            /** @var ImageFileModel $imgFileModel */
+            $imgFileModel = Factory::getApplication()->bootComponent('com_rsgallery2')->getMVCFactory()
+                ->createModel('ImageFile', 'Administrator', ['ignore_request' => true]);
 
             $imagePathFileNames = $imgFileModel->allFilePathsOf($imgName, $galId, $use_j3x_location);
 
@@ -973,8 +974,9 @@ class ImageModel extends AdminModel
                     $rsgConfig        = ComponentHelper::getParams('com_rsgallery2');
                     $use_j3x_location = $rsgConfig->get('useJ3xOldPaths');
 
-                    /* @var ImageFileModel $imgFileModel */
-                    $imgFileModel = $this->getInstance('imageFile', 'RSGallery2Model');
+                    /** @var ImageFileModel $imgFileModel */
+                    $imgFileModel = Factory::getApplication()->bootComponent('com_rsgallery2')->getMVCFactory()
+                        ->createModel('ImageFile', 'Administrator', ['ignore_request' => true]);
                     //$imgFileModel = $this->getModel('imageFile');
 
                     //----------------------------------------------------
@@ -1194,8 +1196,9 @@ class ImageModel extends AdminModel
                     $rsgConfig        = ComponentHelper::getParams('com_rsgallery2');
                     $use_j3x_location = $rsgConfig->get('useJ3xOldPaths');
 
-                    /* @var ImageFileModel $imgFileModel */
-                    $imgFileModel = $this->getInstance('imageFile', 'RSGallery2Model');
+                    /** @var ImageFileModel $imgFileModel */
+                    $imgFileModel = Factory::getApplication()->bootComponent('com_rsgallery2')->getMVCFactory()
+                        ->createModel('ImageFile', 'Administrator', ['ignore_request' => true]);
 
                     $item = $this->getTable();
 
@@ -1571,8 +1574,9 @@ class ImageModel extends AdminModel
         $table = $this->getTable();
 
         try {
-            /* @var ImageFileModel $imgFileModel */
-            $imgFileModel = $this->getInstance('imageFile', 'RSGallery2Model');
+            /** @var ImageFileModel $imgFileModel */
+            $imgFileModel = Factory::getApplication()->bootComponent('com_rsgallery2')->getMVCFactory()
+                ->createModel('ImageFile', 'Administrator', ['ignore_request' => true]);
             //$imgFileModel = $this->getModel('imageFile');
 
             // Iterate the items to delete each one.

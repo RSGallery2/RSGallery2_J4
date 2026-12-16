@@ -74,10 +74,11 @@ class Rootgalleriesj3xModel extends Galleriesj3xModel
 
         if ($random_count > 0) {
             // toDo: create imagesJ3x model which does set the url to j3x
-            $imagesModel  = $this->getInstance('Images', 'RSGallery2Model');
+            $mvcFactory      = Factory::getApplication()->bootComponent('com_rsgallery2')->getMVCFactory();
+            $imagesModel     = $mvcFactory->createModel('Images', 'Site', ['ignore_request' => true]);
             $randomImages = $imagesModel->randomImages($random_count);
 
-            $galleryJ3xModel = $this->getInstance('Galleryj3x', 'RSGallery2Model');
+            $galleryJ3xModel = $mvcFactory->createModel('Galleryj3x', 'Site', ['ignore_request' => true]);
             $galleryJ3xModel->AddLayoutData($randomImages);
         }
 
@@ -98,10 +99,11 @@ class Rootgalleriesj3xModel extends Galleriesj3xModel
 
         if ($latest_count > 0) {
             // toDo: create imagesJ3x model which does set the url to j3x
-            $imagesModel  = $this->getInstance('Images', 'RSGallery2Model');
+            $mvcFactory      = Factory::getApplication()->bootComponent('com_rsgallery2')->getMVCFactory();
+            $imagesModel     = $mvcFactory->createModel('Images', 'Site', ['ignore_request' => true]);
             $latestImages = $imagesModel->latestImages($latest_count);
 
-            $galleryJ3xModel = $this->getInstance('Galleryj3x', 'RSGallery2Model');
+            $galleryJ3xModel = $mvcFactory->createModel('Galleryj3x', 'Site', ['ignore_request' => true]);
             $galleryJ3xModel->AddLayoutData($latestImages);
         }
 
