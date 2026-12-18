@@ -89,7 +89,7 @@ class GalleriesController extends AdminController
         } else {
             try {
                 /** @var GalleriesModel $model */
-                $model = $this->getModel();
+                $model = $this->getModel('Galleries');
 
                 $isOk = $model->rebuild();
                 if ($isOk) {
@@ -108,6 +108,12 @@ class GalleriesController extends AdminController
         }
 
         $link = 'index.php?option=com_rsgallery2&view=galleries&layout=galleries_tree';
+
+        // Called from view 'Check gallery order': show the checks again
+        if ($this->input->getCmd('return_view') === 'maintGalleryTree') {
+            $link = 'index.php?option=com_rsgallery2&view=maintGalleryTree';
+        }
+
         $this->setRedirect($link, $msg, $msgType);
 
         return $isOk;

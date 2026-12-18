@@ -54,8 +54,8 @@ class MaintConsolidateDbController extends AdminController
      * @since 4.3.0
      */
     public function getModel(
-        $name = 'maintConsolidateDB',
-        $prefix = 'rsgallery2Model',
+        $name = 'Maintconsolidatedb',
+        $prefix = 'Administrator',
         $config = ['ignore_request' => true],
     ) {
         return parent::getModel($name, $prefix, $config);
@@ -98,8 +98,8 @@ class MaintConsolidateDbController extends AdminController
 //              $msg .= ' started';
 //              Factory::getApplication()->enqueueMessage($msg, 'notice');
 
-                $msg .= ' no code, not done';
-                Factory::getApplication()->enqueueMessage($msg, 'error');
+                $msg     .= Text::_('COM_RSGALLERY2_FUNCTION_NOT_IMPLEMENTED');
+                $msgType = 'warning';
             } catch (\RuntimeException $e) {
                 $OutTxt = '';
                 $OutTxt .= 'Error executing createImageDbItems: "' . '<br>';
@@ -154,8 +154,8 @@ class MaintConsolidateDbController extends AdminController
 //              $msg .= ' started';
 //              Factory::getApplication()->enqueueMessage($msg, 'notice');
 
-                $msg .= ' no code, not done';
-                Factory::getApplication()->enqueueMessage($msg, 'error');
+                $msg     .= Text::_('COM_RSGALLERY2_FUNCTION_NOT_IMPLEMENTED');
+                $msgType = 'warning';
             } catch (\RuntimeException $e) {
                 $OutTxt = '';
                 $OutTxt .= 'Error executing createMissingImages: "' . '<br>';
@@ -210,8 +210,8 @@ class MaintConsolidateDbController extends AdminController
 //              $msg .= ' started';
 //              Factory::getApplication()->enqueueMessage($msg, 'notice');
 
-                $msg .= ' no code, not done';
-                Factory::getApplication()->enqueueMessage($msg, 'error');
+                $msg     .= Text::_('COM_RSGALLERY2_FUNCTION_NOT_IMPLEMENTED');
+                $msgType = 'warning';
             } catch (\RuntimeException $e) {
                 $OutTxt = '';
                 $OutTxt .= 'Error executing createWatermarkImages: "' . '<br>';
@@ -266,8 +266,8 @@ class MaintConsolidateDbController extends AdminController
 //              $msg .= ' started';
 //              Factory::getApplication()->enqueueMessage($msg, 'notice');
 
-                $msg .= ' no code, not done';
-                Factory::getApplication()->enqueueMessage($msg, 'error');
+                $msg     .= Text::_('COM_RSGALLERY2_FUNCTION_NOT_IMPLEMENTED');
+                $msgType = 'warning';
             } catch (\RuntimeException $e) {
                 $OutTxt = '';
                 $OutTxt .= 'Error executing assignParentGallery: "' . '<br>';
@@ -322,8 +322,8 @@ class MaintConsolidateDbController extends AdminController
 //              $msg .= ' started';
 //              Factory::getApplication()->enqueueMessage($msg, 'notice');
 
-                $msg .= ' no code, not done';
-                Factory::getApplication()->enqueueMessage($msg, 'error');
+                $msg     .= Text::_('COM_RSGALLERY2_FUNCTION_NOT_IMPLEMENTED');
+                $msgType = 'warning';
             } catch (\RuntimeException $e) {
                 $OutTxt = '';
                 $OutTxt .= 'Error executing deleteRowItems: "' . '<br>';
@@ -377,8 +377,8 @@ class MaintConsolidateDbController extends AdminController
 //              $msg .= ' started';
 //              Factory::getApplication()->enqueueMessage($msg, 'notice');
 
-                $msg .= ' no code, not done';
-                Factory::getApplication()->enqueueMessage($msg, 'error');
+                $msg     .= Text::_('COM_RSGALLERY2_FUNCTION_NOT_IMPLEMENTED');
+                $msgType = 'warning';
             } catch (\RuntimeException $e) {
                 $OutTxt = '';
                 $OutTxt .= 'Error executing repairAllIssuesItems: "' . '<br>';

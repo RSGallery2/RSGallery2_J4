@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build installable RSGallery2 zips (component, a module, a plugin, or all of them) with the .buildPHP batches, including the duplicate-file checks before and after the build.
+description: Build installable RSGallery2 zips (component, a module, a plugin, or all of them) with the .buildPHP batches, including the duplicate-file check before the build.
 argument-hint: "[target|all] [-d|-s|-f|-r|-m]"
 disable-model-invocation: true
 ---
@@ -40,7 +40,7 @@ With `all`, each extension keeps its **own** version, so the flag raises every v
 - Run the checks in step 2 **once** before the first batch.
 - For `-f`, `-r` and `-m`, ask **once**, showing a table of all seven extensions with their current and expected new versions.
 - Run step 3 and step 4.1 for each batch in turn. If a batch fails, or produces no new zip, **stop** and do not run the remaining batches. Report which builds have already finished.
-- Run steps 4.2 to 4.4 once at the end. The summary is a table with one row per extension: target, old version → new version, and the zip name.
+- Run steps 4.2 and 4.3 once at the end. The summary is a table with one row per extension: target, old version → new version, and the zip name.
 
 **The package build (`pkg_rsgallery2`, `build_package.bat`) is not in scope yet.** If the user asks for it, say so and do not run it.
 
@@ -56,7 +56,7 @@ Version mode (source: `.buildPHP/README.md`). The option files are in `buildExte
 | `-r` | release | `0.x.0.0` +1, lower parts reset → `5.4.0` | `build_release.opt` (`/isBuildRelease`) | feature release |
 | `-m` | major | `x.0.0.0` +1, lower parts reset → `6.0.0` | `build_major.opt` (`/isIncreaseMajor`) | incompatible release |
 
-The examples show the expected result. After the build, report the version the manifest really contains (step 4.3).
+The examples show the expected result. After the build, report the version the manifest really contains (step 4.2).
 
 **For `-f`, `-r` and `-m`, show the current version and the expected new version, and ask the user for confirmation before you continue.** `-d` and `-s` need no confirmation.
 
@@ -64,11 +64,11 @@ Every mode, `-d` included, also updates `<creationDate>` and the copyright year 
 
 ## 2. Checks before the build
 
-1. Compare the duplicated files:
-   - `diff src/rsgallery2.xml src/administrator/components/com_rsgallery2/rsgallery2.xml`
-   - `diff src/install_rsg2.php src/administrator/components/com_rsgallery2/install_rsg2.php`
+1. Compare the duplicated files, ignoring line endings (LF/CRLF):
+   - `diff --strip-trailing-cr src/rsgallery2.xml src/administrator/components/com_rsgallery2/rsgallery2.xml`
+   - `diff --strip-trailing-cr src/install_rsg2.php src/administrator/components/com_rsgallery2/install_rsg2.php`
 
-   If either pair differs, **stop**. Show the diff and ask which side is correct. For the component, the build overwrites the admin manifest with `src/rsgallery2.xml`.
+   If both pairs match, say nothing about them. If either pair differs, **stop**. Show the diff and ask which side is correct. For the component, the build overwrites the admin manifest with `src/rsgallery2.xml`. Do not compare them again after the build.
 2. Run `git status --short src/`. Mention uncommitted changes, but they do not block the build.
 3. Component only: read the current `<version>` in `src/rsgallery2.xml` and the topmost `<version>` in `src/administrator/components/com_rsgallery2/changelog.xml`. If the changelog has no entry for the version being built, warn the user (informational).
 4. Note the newest file in `.packages/`, for example with `ls -t .packages | head -1`.
@@ -91,8 +91,7 @@ A component build takes only a few seconds; use a timeout of about 5 minutes. If
 ## 4. Checks after the build
 
 1. Name the new zip in `.packages/` (newer than the one noted in step 2.4) and its size. The name follows `<name>[.<prefix>].<version>_<yyyymmdd>.zip`, for example `rsgallery2.5.3.3_20261216.zip`. A second build on the same day may get a `.01` suffix. If no new zip appeared, report that the build failed.
-2. Repeat the duplicate-file diffs from step 2.1. They must be identical; report any difference.
-3. Show `git diff` of the changed manifest(s), which contain the version, creation date and copyright year. Check that the new version matches the expected result from the version-mode table. If it doesn't, point out the difference. For a component `-f`/`-r`/`-m` build, also check that the SQL update file from step 2.5 matches the real version; if not, report it and ask before renaming it and rebuilding.
-4. Summarize: the target, the old version → the new version, the zip file name, and the files changed or added in `src/` (including a new SQL update file).
+2. Show `git diff` of the changed manifest(s), which contain the version, creation date and copyright year. Check that the new version matches the expected result from the version-mode table. If it doesn't, point out the difference. For a component `-f`/`-r`/`-m` build, also check that the SQL update file from step 2.5 matches the real version; if not, report it and ask before renaming it and rebuilding.
+3. Summarize: the target, the old version → the new version, the zip file name, and the files changed or added in `src/` (including a new SQL update file).
 
 Do **not** commit and do not revert the manifest changes. Leave that to the user.

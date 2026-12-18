@@ -22,7 +22,7 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\Filesystem\Path;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\Rsgallery2Helper;
 use Rsgallery2\Component\Rsgallery2\Administrator\Model\ConfigRawModel;
-use Rsgallery2\Component\Rsgallery2\Administrator\Model\MaintenanceJ3xModel;
+use Rsgallery2\Component\Rsgallery2\Administrator\Model\Maintenancej3xModel;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -127,7 +127,7 @@ class HtmlView extends BaseHtmlView
      * @since   5.1.0     */
     public function display($tpl = null)
     {
-        /** @var \Rsgallery2\Component\Rsgallery2\Administrator\Model\MaintenanceJ3xModel $model */
+        /** @var \Rsgallery2\Component\Rsgallery2\Administrator\Model\Maintenancej3xModel $model */
         $model = $this->getModel();
         $Layout = Factory::getApplication()->input->get('layout');
         //echo '$Layout: ' . $Layout . '<br>';
@@ -153,7 +153,7 @@ class HtmlView extends BaseHtmlView
 
         //---  --------------------------------------------------------------
 
-        /* @var MaintenanceJ3xModel $j3xModel */
+        /* @var Maintenancej3xModel $j3xModel */
         $j3xModel = $this->getModel();
 
         $Layout = Factory::getApplication()->input->get('layout');

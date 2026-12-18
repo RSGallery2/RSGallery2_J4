@@ -65,7 +65,7 @@ class Rsg2_galleryHelper implements DatabaseAwareInterface
 
         //--- rsg2 site gallery model  -----------------
 
-        $this->galleryJ3xModel = $this->rsgComponent->createModel('GalleryJ3x', 'Site', ['ignore_request' => true]);
+        $this->galleryJ3xModel = $this->rsgComponent->createModel('Galleryj3x', 'Site', ['ignore_request' => true]);
 
         //--- rsg2 component config -----------------
 

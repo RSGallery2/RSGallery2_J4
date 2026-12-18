@@ -30,7 +30,7 @@ use Rsgallery2\Component\Rsgallery2\Administrator\Model\ImagePathsModel;
  *
      * @since      5.1.0
  */
-class SlideshowJ3xModel extends Galleryj3xModel
+class Slideshowj3xModel extends Galleryj3xModel
 {
     protected function populateState($ordering = 'ordering', $direction = 'ASC') {
         parent::populateState($ordering, $direction);

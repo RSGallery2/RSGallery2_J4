@@ -24,7 +24,7 @@ use Rsgallery2\Component\Rsgallery2\Administrator\Helper\InstallMessage;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\Rsgallery2Helper;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\Rsgallery2Version;
 use Rsgallery2\Component\Rsgallery2\Administrator\Model\J3xExistModel;
-use Rsgallery2\Component\Rsgallery2\Administrator\Model\MaintenanceJ3xModel;
+use Rsgallery2\Component\Rsgallery2\Administrator\Model\Maintenancej3xModel;
 use Rsgallery2\Component\Rsgallery2\Administrator\Model\Rsg2ExtensionModel;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -216,7 +216,7 @@ class HtmlView extends BaseHtmlView
 
                 $this->rsg2Configuration_j3x = [];
                 if (J3xExistModel::J3xConfigTableExist()) {
-                    $rsg2configuration_j3x       = MaintenanceJ3xModel::j3xConfigItems();
+                    $rsg2configuration_j3x       = Maintenancej3xModel::j3xConfigItems();
                     $this->rsg2Configuration_j3x = $rsg2configuration_j3x;
                 }
 

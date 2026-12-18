@@ -294,6 +294,15 @@ $repair_ZoneButtons[] = new zoneButtons(
 /**/
 
 $repair_ZoneButtons[] = new zoneButtons(
+    '',
+    Route::_('index.php?option=com_rsgallery2&view=maintGalleryTree'),
+    Text::_('COM_RSGALLERY2_CHECK_GALLERY_ORDER'),
+    Text::_('COM_RSGALLERY2_CHECK_GALLERY_ORDER_DESC'),
+    ['icon-image', 'icon-database', 'icon-eye'],
+    'viewCheckGalleryTree',
+);
+
+$repair_ZoneButtons[] = new zoneButtons(
         'Galleries.rebuild',
         '',
         Text::_('COM_RSGALLERY2_REBUILD_GALLERY_ORDER'),

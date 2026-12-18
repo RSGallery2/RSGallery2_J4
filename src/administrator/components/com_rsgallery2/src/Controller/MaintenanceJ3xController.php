@@ -21,7 +21,7 @@ use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\Response\JsonResponse;
 use Joomla\CMS\Session\Session;
 use Rsgallery2\Component\Rsgallery2\Administrator\Model\ConfigRawModel;
-use Rsgallery2\Component\Rsgallery2\Administrator\Model\MaintenanceJ3xModel;
+use Rsgallery2\Component\Rsgallery2\Administrator\Model\Maintenancej3xModel;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -80,7 +80,7 @@ class MaintenanceJ3xController extends AdminController
     // str_replace('\n', '<br>', $msg);
     // } else {
     // try {
-    // $j3xModel = $this->getModel('MaintenanceJ3x');
+    // $j3xModel = $this->getModel('Maintenancej3x');
 
     // $isOk = $j3xModel->applyExistingJ3xData();
 
@@ -139,8 +139,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 $isOk = $j3xModel->collectAndCopyJ3xConfig2J4xOptions();
 
@@ -205,8 +205,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 $isOk = $j3xModel->copyDbAllJ3xGalleries2J4x();
 
@@ -265,8 +265,8 @@ class MaintenanceJ3xController extends AdminController
                     $msg     .= Text::_($this->text_prefix . '_NO_ITEM_SELECTED');
                     $msgType = 'warning';
                 } else {
-                    /* @var MaintenanceJ3xModel $j3xModel */
-                    $j3xModel = $this->getModel('MaintenanceJ3x');
+                    /* @var Maintenancej3xModel $j3xModel */
+                    $j3xModel = $this->getModel('Maintenancej3x');
 
                     $isOk = $j3xModel->copyDbSelectedJ3xGalleries2J4x($cids);
                     if ($isOk) {
@@ -324,8 +324,8 @@ class MaintenanceJ3xController extends AdminController
         } else {
             try {
                 // Get the model.
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 // Remove the items.
                 $isOk = $j3xModel->resetImagesTable();
@@ -374,7 +374,7 @@ class MaintenanceJ3xController extends AdminController
 //                  $msgType = 'warning';
 //              } else {
 //
-//                  $j3xModel = $this->getModel('MaintenanceJ3x');
+//                  $j3xModel = $this->getModel('Maintenancej3x');
 //
 //                  $isOk = $j3xModel->copyDbSelectedJ3xImages2J4x($cids);
 //                  if ($isOk)
@@ -431,8 +431,8 @@ class MaintenanceJ3xController extends AdminController
                     $msg     .= Text::_($this->text_prefix . '_NO_ITEM_SELECTED');
                     $msgType = 'warning';
                 } else {
-                    /* @var MaintenanceJ3xModel $j3xModel */
-                    $j3xModel = $this->getModel('MaintenanceJ3x');
+                    /* @var Maintenancej3xModel $j3xModel */
+                    $j3xModel = $this->getModel('Maintenancej3x');
 
                     //$isOk = $j3xModel->copyDbSelectedJ3xImages2J4x($cids);
                     $isOk = $j3xModel->copyDbImagesOfSelectedGalleries($cids);
@@ -490,8 +490,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 $isOk = $j3xModel->copyDbAllJ3xImages2J4x();
                 if ($isOk) {
@@ -543,8 +543,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 $isOk = $j3xModel->revertCopyDbJ3xImages2J4xUser();
                 if ($isOk) {
@@ -597,7 +597,7 @@ class MaintenanceJ3xController extends AdminController
 //            str_replace('\n', '<br>', $msg);
 //        } else {
 //            try {
-//                $j3xModel = $this->getModel('MaintenanceJ3x');
+//                $j3xModel = $this->getModel('Maintenancej3x');
 //
 //                // Collect image Ids  (ToDo: collect ids by db query in $j3xModel)
 //                $j3x_images = $j3xModel->j3x_imagesMergeList();
@@ -665,7 +665,7 @@ class MaintenanceJ3xController extends AdminController
 //                    $msgType = 'warning';
 //                } else {
 //
-//                    $j3xModel = $this->getModel('MaintenanceJ3x');
+//                    $j3xModel = $this->getModel('Maintenancej3x');
 //
 //                    $isOk = $j3xModel->moveImagesJ3x2J4xById($cids);
 //                    if ($isOk) {
@@ -713,8 +713,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 // Collect image Ids (ToDo: collect ids by db query in $j3xModel)
                 $j3x_images   = $j3xModel->j3x_imagesMergeList();
@@ -768,8 +768,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $MaintModel */
-                $MaintModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $MaintModel */
+                $MaintModel = $this->getModel('Maintenancej3x');
 
                 $isPathsExisting = $MaintModel->CheckImagePaths();
                 if ($isPathsExisting) {
@@ -816,8 +816,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $MaintModel */
-                $MaintModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $MaintModel */
+                $MaintModel = $this->getModel('Maintenancej3x');
                 $isSaved    = $MaintModel->RepairImagePaths();
 
                 if ($isSaved) {
@@ -921,8 +921,8 @@ class MaintenanceJ3xController extends AdminController
             //----------------------------------------------------
 
             // Get the model.
-            /* @var MaintenanceJ3xModel $j3xModel */
-            $j3xModel = $this->getModel('MaintenanceJ3x');
+            /* @var Maintenancej3xModel $j3xModel */
+            $j3xModel = $this->getModel('Maintenancej3x');
 
             // Collect image Ids
             $j3x_images = $j3xModel->j3x_imagesToBeMovedByGallery([$galleryId]);
@@ -1074,8 +1074,8 @@ class MaintenanceJ3xController extends AdminController
             $isMovedDb = false;
 
             // Get the model.
-            /* @var MaintenanceJ3xModel $j3xModel */
-            $j3xModel = $this->getModel('MaintenanceJ3x');
+            /* @var Maintenancej3xModel $j3xModel */
+            $j3xModel = $this->getModel('Maintenancej3x');
 
             //  = self::J3X_IMG_NOT_FOUND;
             [$stateOriginal, $stateDisplay, $stateThumb, $stateWatermarked, $stateImageDb] =
@@ -1085,8 +1085,8 @@ class MaintenanceJ3xController extends AdminController
             $isMovedDb = true;
 
 //            // Get the model.
-//            /** @var \Rsgallery2\Component\Rsgallery2\Administrator\Model\MaintenanceJ3xModel */
-//            $j3xModel = $this->getModel('MaintenanceJ3x');
+//            /** @var \Rsgallery2\Component\Rsgallery2\Administrator\Model\Maintenancej3xModel */
+//            $j3xModel = $this->getModel('Maintenancej3x');
 //
 //
 //            // Collect image Ids (ToDo: collect ids by db query in $j3xModel)
@@ -1167,8 +1167,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 $isOk = $j3xModel->j3xUpgradeJ3xMenuLinks();
 
@@ -1220,8 +1220,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 $isOk = $j3xModel->j3xLowerJ4xMenuLinks();
 
@@ -1265,8 +1265,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 $isOk = $j3xModel->j3xUpperJ4xMenuLinks();
 
@@ -1310,8 +1310,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 $isOk = $j3xModel->j3xReplaceGid2IdMenuLinks();
 
@@ -1363,8 +1363,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 $isOk = $j3xModel->j3xReplaceId2GidMenuLinks();
 
@@ -1413,8 +1413,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 $isOk = $j3xModel->j3xDegradeUpgradedJ4xMenuLinks();
 
@@ -1540,8 +1540,8 @@ class MaintenanceJ3xController extends AdminController
             str_replace('\n', '<br>', $msg);
         } else {
             try {
-                /* @var MaintenanceJ3xModel $j3xModel */
-                $j3xModel = $this->getModel('MaintenanceJ3x');
+                /* @var Maintenancej3xModel $j3xModel */
+                $j3xModel = $this->getModel('Maintenancej3x');
 
                 $isOk = $j3xModel->resetUpgradeFlags();
 

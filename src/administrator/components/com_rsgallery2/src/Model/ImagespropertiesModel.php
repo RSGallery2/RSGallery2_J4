@@ -25,7 +25,7 @@ use Joomla\Database\QueryInterface;
  *
      * @since      5.1.0
  */
-class ImagesPropertiesModel extends ListModel // ToDo: ? extends BaseDatabaseModel
+class ImagespropertiesModel extends ListModel // ToDo: ? extends BaseDatabaseModel
 {
     /**
      * Constructor.

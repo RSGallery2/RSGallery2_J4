@@ -22,7 +22,7 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\ImageReferences;
 use Rsgallery2\Component\Rsgallery2\Administrator\Helper\Rsgallery2Helper;
 use Rsgallery2\Component\Rsgallery2\Administrator\Model\J3xExistModel;
-use Rsgallery2\Component\Rsgallery2\Administrator\Model\MaintConsolidateDbModel;
+use Rsgallery2\Component\Rsgallery2\Administrator\Model\MaintconsolidatedbModel;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -87,7 +87,7 @@ class HtmlView extends BaseHtmlView
         // image file data
         //------------------------------------------
 
-        /* @var MaintConsolidateDBModel $ConsolidateModel */
+        /* @var MaintconsolidatedbModel $ConsolidateModel */
         // use Joomla\CMS\MVC\Model\BaseDatabaseModel::getInstance('MaintConsolidateDB', 'rsgallery2Model');
         $ConsolidateModel = $this->getModel();
 

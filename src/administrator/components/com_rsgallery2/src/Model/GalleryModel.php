@@ -711,29 +711,6 @@ class GalleryModel extends AdminModel
     }
 
     /**
-     * Method rebuild the entire nested set tree.
-     *
-     * @return  boolean  False on failure or error, true otherwise.
-     *
-     * @since   5.1.0     */
-    public function rebuild()
-    {
-        // Get an instance of the table object.
-        $table = $this->getTable();
-
-        if (!$table->rebuild()) {
-            $this->setError($table->getError());
-
-            return false;
-        }
-
-        // Clear the cache
-        $this->cleanCache();
-
-        return true;
-    }
-
-    /**
      * Method to save the reordered nested set tree.
      * First we save the new order values in the lft values of the changed ids.
      * Then we invoke the table rebuild to implement the new ordering.

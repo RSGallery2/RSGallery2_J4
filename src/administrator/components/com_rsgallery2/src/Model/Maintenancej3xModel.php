@@ -24,7 +24,7 @@ use Rsgallery2\Component\Rsgallery2\Administrator\Model\ConfigRawModel;
 // phpcs:enable PSR1.Files.SideEffects
 
 /**
- * Class MaintenanceJ3xModel
+ * Class Maintenancej3xModel
  * @package Rsgallery2\Component\Rsgallery2\Administrator\Model
  *
  * Handles old J3x RSG23 data structures. Especially for transferring the config data
@@ -33,14 +33,14 @@ use Rsgallery2\Component\Rsgallery2\Administrator\Model\ConfigRawModel;
  */
 
 // removed for install: BaseDatabaseModel
-//class MaintenanceJ3xModel extends BaseModel
+//class Maintenancej3xModel extends BaseModel
 
 /**
  * @package     Rsgallery2\Component\Rsgallery2\Administrator\Model
  *
      * @since   5.1.0
  */
-class MaintenanceJ3xModel extends CopyConfigJ3xModel
+class Maintenancej3xModel extends CopyConfigJ3xModel
 {
 //  // ToDo: May not copy dbimages (too many ???)
 //    public function applyExistingJ3xData()
@@ -2720,13 +2720,13 @@ class MaintenanceJ3xModel extends CopyConfigJ3xModel
      * @since  5.1.0     */
     private function RenameJ3xImageFile(string $j3xFile, string $j4xFile)
     {
-        $state = MaintenanceJ3xModel::J3X_IMG_NOT_FOUND;
+        $state = Maintenancej3xModel::J3X_IMG_NOT_FOUND;
 
         // source exist
         if (file_exists($j3xFile)) {
             // destination exists
             if (file_exists($j4xFile)) {
-                $state = MaintenanceJ3xModel::J3X_IMG_ALREADY_MOVED;
+                $state = Maintenancej3xModel::J3X_IMG_ALREADY_MOVED;
 
                 // Delete original
                 unlink($j3xFile);
@@ -2736,15 +2736,15 @@ class MaintenanceJ3xModel extends CopyConfigJ3xModel
                 $isMoved = rename($j3xFile, $j4xFile);
 
                 if ($isMoved) {
-                    $state = MaintenanceJ3xModel::J3X_IMG_MOVED;
+                    $state = Maintenancej3xModel::J3X_IMG_MOVED;
                 } else {
-                    $state = MaintenanceJ3xModel::J3X_IMG_MOVING_FAILED;
+                    $state = Maintenancej3xModel::J3X_IMG_MOVING_FAILED;
                 }
             }
         } else {
             // destination exists
             if (file_exists($j4xFile)) {
-                $state = MaintenanceJ3xModel::J3X_IMG_ALREADY_MOVED;
+                $state = Maintenancej3xModel::J3X_IMG_ALREADY_MOVED;
             } else {
 //                $state = J3X_IMG_NOT_FOUND;
             }
@@ -2765,9 +2765,9 @@ class MaintenanceJ3xModel extends CopyConfigJ3xModel
     {
         //
         if (
-            $state == MaintenanceJ3xModel::J3X_IMG_MOVED
-            || $state == MaintenanceJ3xModel::J3X_IMG_ALREADY_MOVED
-            || $state == MaintenanceJ3xModel::J3X_IMG_J3X_DELETED
+            $state == Maintenancej3xModel::J3X_IMG_MOVED
+            || $state == Maintenancej3xModel::J3X_IMG_ALREADY_MOVED
+            || $state == Maintenancej3xModel::J3X_IMG_J3X_DELETED
         ) {
             return true;
         }

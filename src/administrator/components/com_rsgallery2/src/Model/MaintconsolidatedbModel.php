@@ -24,7 +24,7 @@ use Rsgallery2\Component\Rsgallery2\Administrator\Helper\ImageReferences;
  *
      * @since   5.1.0
  */
-class MaintConsolidateDbModel extends BaseDatabaseModel
+class MaintconsolidatedbModel extends BaseDatabaseModel
 {
     /**
      * Image artefacts as list

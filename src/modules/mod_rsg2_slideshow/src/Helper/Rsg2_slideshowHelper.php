@@ -55,7 +55,7 @@ class Rsg2_slideshowHelper implements DatabaseAwareInterface
             ->bootComponent('com_rsgallery2')
             ->getMVCFactory()
             // ->createModel('Gallery', 'Site', ['ignore_request' => true]);
-            ->createModel('SlideshowJ3x', 'Site', ['ignore_request' => true]);
+            ->createModel('Slideshowj3x', 'Site', ['ignore_request' => true]);
     }
 
 

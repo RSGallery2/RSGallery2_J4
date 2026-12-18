@@ -52,7 +52,7 @@ class Rsg2_galleryHelper implements DatabaseAwareInterface
             ->bootComponent('com_rsgallery2')
             ->getMVCFactory()
             // ->createModel('Gallery', 'Site', ['ignore_request' => true]);
-            ->createModel('GalleryJ3x', 'Site', ['ignore_request' => true]);
+            ->createModel('Galleryj3x', 'Site', ['ignore_request' => true]);
     }
 
     /**

@@ -328,7 +328,7 @@ class CopyConfigJ3xModel extends BaseDatabaseModel
             $isSaved     = $configModel->saveItems($j4xConfigItems);
         } catch (\RuntimeException $e) {
             $OutTxt = '';
-            $OutTxt .= 'MaintenanceJ3xModel: Error in copyJ3xConfigItems2J4xOptions: "' . '<br>';
+            $OutTxt .= 'Maintenancej3xModel: Error in copyJ3xConfigItems2J4xOptions: "' . '<br>';
             $OutTxt .= 'Error: "' . $e->getMessage() . '"' . '<br>';
 
             $app = Factory::getApplication();

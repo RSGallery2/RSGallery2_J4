@@ -21,6 +21,7 @@ use Joomla\CMS\Table\Table;
 use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\QueryInterface;
+use Rsgallery2\Component\Rsgallery2\Administrator\Table\GalleryTable;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -75,9 +76,85 @@ class GalleriesModel extends ListModel
     }
 
 
-    public function rebuild() {
+    /**
+     * Rebuilds the nested set tree of the galleries (parent_id, lft, rgt, level, path)
+     *
+     * Galleries outside the tree (parent_id 0, missing parent or own id as parent)
+     * are attached to the root gallery first, as the tree rebuild only visits
+     * galleries reachable from the root by parent_id.
+     *
+     * @return  bool  True on success
+     *
+     * @throws  \RuntimeException  on missing root gallery or database error
+     * @since   5.3.5
+     */
+    public function rebuild(): bool
+    {
+        $db = $this->getDatabase();
 
-        throw new \RuntimeException(Text::_('Rebuild is not implemented yet '));
+        // Root gallery: parent_id 0 and lowest lft. Not Nested::getRootId() as its
+        // static cache is shared by all nested tables (categories, menus ...)
+        $query = $db->createQuery()
+            ->select($db->quoteName('id'))
+            ->from($db->quoteName('#__rsg2_galleries'))
+            ->where($db->quoteName('parent_id') . ' = 0')
+            ->order($db->quoteName('lft') . ' ASC')
+            ->order($db->quoteName('id') . ' ASC');
+        $rootId = (int) $db->setQuery($query, 0, 1)->loadResult();
+
+        if ($rootId < 1) {
+            throw new \RuntimeException(Text::_('COM_RSGALLERY2_GALLERIES_REBUILD_NO_ROOT'));
+        }
+
+        // Galleries outside the tree: parent_id 0, missing parent or own id as parent
+        $query = $db->createQuery()
+            ->select($db->quoteName('g.id'))
+            ->from($db->quoteName('#__rsg2_galleries', 'g'))
+            ->join(
+                'LEFT',
+                $db->quoteName('#__rsg2_galleries', 'p'),
+                $db->quoteName('p.id') . ' = ' . $db->quoteName('g.parent_id')
+            )
+            ->where($db->quoteName('g.id') . ' != ' . $rootId)
+            ->where(
+                '(' . $db->quoteName('g.parent_id') . ' = 0'
+                . ' OR ' . $db->quoteName('p.id') . ' IS NULL'
+                . ' OR ' . $db->quoteName('g.parent_id') . ' = ' . $db->quoteName('g.id') . ')'
+            );
+        $orphanIds = $db->setQuery($query)->loadColumn();
+
+        // Attach them to the root gallery
+        if (!empty($orphanIds)) {
+            $query = $db->createQuery()
+                ->update($db->quoteName('#__rsg2_galleries'))
+                ->set($db->quoteName('parent_id') . ' = ' . $rootId)
+                ->whereIn($db->quoteName('id'), array_map('intval', $orphanIds));
+            $db->setQuery($query)->execute();
+        }
+
+        /** @var GalleryTable $table */
+        $table = $this->getTable('Gallery', 'Administrator');
+
+        // lft, rgt and level of all nodes
+        if ($table->rebuild($rootId) === false) {
+            throw new \RuntimeException(Text::_('COM_RSGALLERY2_GALLERIES_REBUILD_FAILURE'));
+        }
+
+        // Path 'groot/<alias>/...' of each gallery (as done on save)
+        $query = $db->createQuery()
+            ->select($db->quoteName('id'))
+            ->from($db->quoteName('#__rsg2_galleries'))
+            ->where($db->quoteName('id') . ' != ' . $rootId);
+
+        foreach ($db->setQuery($query)->loadColumn() as $id) {
+            if (!$table->rebuildPath((int) $id)) {
+                throw new \RuntimeException(Text::_('COM_RSGALLERY2_GALLERIES_REBUILD_FAILURE'));
+            }
+        }
+
+        $this->cleanCache();
+
+        return true;
     }
 
     /**
