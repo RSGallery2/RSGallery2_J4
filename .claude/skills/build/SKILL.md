@@ -72,6 +72,7 @@ Every mode, `-d` included, also updates `<creationDate>` and the copyright year 
 2. Run `git status --short src/`. Mention uncommitted changes, but they do not block the build.
 3. Component only: read the current `<version>` in `src/rsgallery2.xml` and the topmost `<version>` in `src/administrator/components/com_rsgallery2/changelog.xml`. If the changelog has no entry for the version being built, warn the user (informational).
 4. Note the newest file in `.packages/`, for example with `ls -t .packages | head -1`.
+5. Component with `-f`, `-r` or `-m` only: the SQL update file for the expected new version must exist **before** the build, because the zip ships the whole `sql` folder (see "SQL update files" in `CLAUDE.md`). It is `src/administrator/components/com_rsgallery2/sql/updates/mysql/<major.minor.patch>.sql`, e.g. `5.3.5.sql`. If it already exists (prepared for a DB change), keep it as it is. Otherwise create it as an **empty** file. Mention this in the confirmation question from step 1.
 
 ## 3. Run the build
 
@@ -91,7 +92,7 @@ A component build takes only a few seconds; use a timeout of about 5 minutes. If
 
 1. Name the new zip in `.packages/` (newer than the one noted in step 2.4) and its size. The name follows `<name>[.<prefix>].<version>_<yyyymmdd>.zip`, for example `rsgallery2.5.3.3_20261216.zip`. A second build on the same day may get a `.01` suffix. If no new zip appeared, report that the build failed.
 2. Repeat the duplicate-file diffs from step 2.1. They must be identical; report any difference.
-3. Show `git diff` of the changed manifest(s), which contain the version, creation date and copyright year. Check that the new version matches the expected result from the version-mode table. If it doesn't, point out the difference.
-4. Summarize: the target, the old version → the new version, the zip file name, and the files changed in `src/`.
+3. Show `git diff` of the changed manifest(s), which contain the version, creation date and copyright year. Check that the new version matches the expected result from the version-mode table. If it doesn't, point out the difference. For a component `-f`/`-r`/`-m` build, also check that the SQL update file from step 2.5 matches the real version; if not, report it and ask before renaming it and rebuilding.
+4. Summarize: the target, the old version → the new version, the zip file name, and the files changed or added in `src/` (including a new SQL update file).
 
 Do **not** commit and do not revert the manifest changes. Leave that to the user.

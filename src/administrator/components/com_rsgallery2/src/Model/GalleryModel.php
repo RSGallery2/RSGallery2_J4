@@ -1184,18 +1184,6 @@ class GalleryModel extends AdminModel
     }
 
     /**
-     * Method to determine if a category association is available.
-     *
-     * @return  boolean True if a category association is available; false otherwise.
-     *
-    public function getAssoc()
-    {
-       // ? needed
-    }
-    /**/
-
-
-    /**
      * @param   array  $data
      * @param   Table  $table
      *

@@ -140,7 +140,6 @@ class HtmlView extends BaseHtmlView
         //$this->canDo = ContentHelper::getActions($this->state->get('gallery.component'), $section . 'gallery', $this->item->id);
         //$this->canDo = ContentHelper::getActions('com_rsgallery2', 'category', $this->state->get('filter.category_id'));
         $this->canDo = ContentHelper::getActions('com_rsgallery2');
-        //$this->assoc = $this->get('Assoc');
 
         //--- config --------------------------------------------------------------------
 
