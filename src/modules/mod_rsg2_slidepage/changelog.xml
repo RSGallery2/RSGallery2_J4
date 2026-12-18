@@ -1,0 +1,12 @@
+<changelogs>
+	<!-- security, fix, language, addition, change, remove, note -->
+	<changelog>
+		<element>mod_rsg2_slidepage</element>
+		<type>module</type>
+		<version>5.0.0</version>
+		<date>2026-12-??</date>
+		<addition>
+			<item>Added: First version: shows one image of a gallery with previous / next navigation like the slide page view of RSGallery2 (title, description, download button, slideshow link, image counter). The shown image is kept in an own URL parameter per module</item>
+		</addition>
+	</changelog>
+</changelogs>

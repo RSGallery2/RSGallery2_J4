@@ -2,12 +2,12 @@
 <extension type="plugin" group="content" version="4.0" method="upgrade">
   <name>plg_content_rsg2_gallery</name>
   <author>RSGallery2 Team</author>
-  <creationDate>2026.04.13</creationDate>
+  <creationDate>2026.12.18</creationDate>
   <copyright>(c) 2021-2026 RSGallery2 Team</copyright>
   <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
   <authorEmail>team2@rsgallery2.org</authorEmail>
   <authorUrl>https://www.rsgallery2.org</authorUrl>
-  <version>5.0.0.11</version>
+  <version>5.0.0.12</version>
   <description>PLG_CONTENT_RSG2_GALLERY_XML_DESCRIPTION</description>
   <namespace path="src">Rsgallery2\Plugin\Content\Rsg2_gallery</namespace>
   <files>
@@ -121,4 +121,5 @@
       </fieldset>
     </fields>
   </config>
+  <changelogurl>https://raw.githubusercontent.com/RSGallery2/RSGallery2_J4/master/src/plugins/content/rsg2_gallery/changelog.xml</changelogurl>
 </extension>

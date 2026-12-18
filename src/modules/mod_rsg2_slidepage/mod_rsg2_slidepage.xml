@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade" version="4.0">
+  <name>mod_rsg2_slidepage</name>
+  <author>RSGallery2 Team</author>
+  <creationDate>2026.12.18</creationDate>
+  <copyright>(c) 2020-2026 RSGallery2 Team</copyright>
+  <license>GNU General Public License version 2 or later;</license>
+  <authorEmail>team2@rsgallery2.org</authorEmail>
+  <authorUrl>https://www.rsgallery2.org</authorUrl>
+  <version>5.0.0.1</version>
+  <description>MOD_RSG2_SLIDEPAGE_XML_DESCRIPTION</description>
+  <namespace path="src">Rsgallery2\Module\Rsg2_slidepage</namespace>
+  <scriptfile>install_mod.php</scriptfile>
+  <files>
+    <folder module="mod_rsg2_slidepage">services</folder>
+    <folder>language</folder>
+    <folder>src</folder>
+    <folder>tmpl</folder>
+  </files>
+  <help key="MOD_RSG2_SLIDEPAGE_HELP"/>
+  <config>
+    <fields name="params">
+      <fieldset name="basic" label="MOD_RSG2_SLIDEPAGE_GALLERY" addfieldprefix="Rsgallery2\Component\Rsgallery2\Administrator\Field">
+        <field id="gid" name="gid" type="GallerySelect" label="MOD_RSG2_SLIDEPAGE_SELECT_GALLERY_LABEL" description="MOD_RSG2_SLIDEPAGE_SELECT_GALLERY_DESC" required="true" select="true" new="true" edit="true" clear="true"/>
+      </fieldset>
+      <fieldset name="options" label="MOD_RSG2_SLIDEPAGE_OPTIONS">
+        <field name="show_title" type="radio" default="1" label="MOD_RSG2_SLIDEPAGE_SHOW_TITLE" description="MOD_RSG2_SLIDEPAGE_SHOW_TITLE_DESC" class="btn-group btn-group-yesno">
+          <option value="1">JYES</option>
+          <option value="0">JNO</option>
+        </field>
+        <field name="show_description" type="radio" default="0" label="MOD_RSG2_SLIDEPAGE_SHOW_DESCRIPTION" description="MOD_RSG2_SLIDEPAGE_SHOW_DESCRIPTION_DESC" class="btn-group btn-group-yesno">
+          <option value="1">JYES</option>
+          <option value="0">JNO</option>
+        </field>
+        <field name="show_download" type="radio" default="1" label="MOD_RSG2_SLIDEPAGE_SHOW_DOWNLOAD" description="MOD_RSG2_SLIDEPAGE_SHOW_DOWNLOAD_DESC" class="btn-group btn-group-yesno">
+          <option value="1">JYES</option>
+          <option value="0">JNO</option>
+        </field>
+        <field name="show_slideshow_link" type="radio" default="1" label="MOD_RSG2_SLIDEPAGE_SHOW_SLIDESHOW_LINK" description="MOD_RSG2_SLIDEPAGE_SHOW_SLIDESHOW_LINK_DESC" class="btn-group btn-group-yesno">
+          <option value="1">JYES</option>
+          <option value="0">JNO</option>
+        </field>
+        <field name="show_counter" type="radio" default="1" label="MOD_RSG2_SLIDEPAGE_SHOW_COUNTER" description="MOD_RSG2_SLIDEPAGE_SHOW_COUNTER_DESC" class="btn-group btn-group-yesno">
+          <option value="1">JYES</option>
+          <option value="0">JNO</option>
+        </field>
+      </fieldset>
+      <fieldset name="advanced">
+        <field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL" class="form-select" validate="moduleLayout"/>
+        <field name="moduleclass_sfx" type="textarea" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" rows="3" validate="CssIdentifier"/>
+        <field name="cache" type="list" label="COM_MODULES_FIELD_CACHING_LABEL" default="0" filter="integer" validate="options">
+          <option value="1">JGLOBAL_USE_GLOBAL</option>
+          <option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+        </field>
+        <field name="cache_time" type="number" label="COM_MODULES_FIELD_CACHE_TIME_LABEL" default="900" filter="integer"/>
+      </fieldset>
+    </fields>
+  </config>
+  <changelogurl>https://raw.githubusercontent.com/RSGallery2/RSGallery2_J4/master/src/modules/mod_rsg2_slidepage/changelog.xml</changelogurl>
+</extension>

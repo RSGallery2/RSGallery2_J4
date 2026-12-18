@@ -19,7 +19,7 @@ use Joomla\DI\ServiceProviderInterface;
 // phpcs:enable PSR1.Files.SideEffects
 
 /**
- * The RSG2 gallery module service provider.
+ * The RSG2 slide page module service provider.
  *
  * @since  4.2.0
  */
@@ -35,8 +35,8 @@ return new class () implements ServiceProviderInterface {
      */
     public function register(Container $container)
     {
-        $container->registerServiceProvider(new ModuleDispatcherFactory('\\Rsgallery2\\Module\\Rsg2_slideshow'));
-        $container->registerServiceProvider(new HelperFactory('\\Rsgallery2\\Module\\Rsg2_slideshow\\Site\\Helper'));
+        $container->registerServiceProvider(new ModuleDispatcherFactory('\\Rsgallery2\\Module\\Rsg2_slidepage'));
+        $container->registerServiceProvider(new HelperFactory('\\Rsgallery2\\Module\\Rsg2_slidepage\\Site\\Helper'));
 
         $container->registerServiceProvider(new Module());
     }

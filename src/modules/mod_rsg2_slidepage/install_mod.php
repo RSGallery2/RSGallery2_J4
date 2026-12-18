@@ -16,9 +16,9 @@ use Joomla\CMS\Log\Log;
 // phpcs:enable PSR1.Files.SideEffects
 
 /**
- * Script file of Rsg2_slideshow module
+ * Script file of Rsg2_slidepage module
  */
-class mod_rsg2_slideshowInstallerScript
+class mod_rsg2_slidepageInstallerScript
 {
     /**
      * Minimum Joomla version required to install the extension
@@ -54,7 +54,7 @@ class mod_rsg2_slideshowInstallerScript
      */
     function install($parent)
     {
-        echo Text::_('MOD_RSG2_SLIDESHOW_INSTALLERSCRIPT_UNINSTALL');
+        echo Text::_('MOD_RSG2_SLIDEPAGE_INSTALLERSCRIPT_INSTALL');
 
         return true;
     }
@@ -68,7 +68,7 @@ class mod_rsg2_slideshowInstallerScript
      */
     function uninstall($parent)
     {
-        echo Text::_('MOD_RSG2_SLIDESHOW_INSTALLERSCRIPT_UNINSTALL');
+        echo Text::_('MOD_RSG2_SLIDEPAGE_INSTALLERSCRIPT_UNINSTALL');
 
         return true;
     }
@@ -82,7 +82,7 @@ class mod_rsg2_slideshowInstallerScript
      */
     function update($parent)
     {
-        echo Text::_('MOD_RSG2_SLIDESHOW_INSTALLERSCRIPT_UPDATE');
+        echo Text::_('MOD_RSG2_SLIDEPAGE_INSTALLERSCRIPT_UPDATE');
 
         return true;
     }
@@ -111,7 +111,7 @@ class mod_rsg2_slideshowInstallerScript
             return false;
         }
 
-        echo Text::_('MOD_RSG2_SLIDESHOW_INSTALLERSCRIPT_PREFLIGHT');
+        echo Text::_('MOD_RSG2_SLIDEPAGE_INSTALLERSCRIPT_PREFLIGHT');
 
         return true;
     }
@@ -126,7 +126,7 @@ class mod_rsg2_slideshowInstallerScript
      */
     function postflight($type, $parent)
     {
-        echo Text::_('MOD_RSG2_SLIDESHOW_INSTALLERSCRIPT_POSTFLIGHT');
+        echo Text::_('MOD_RSG2_SLIDEPAGE_INSTALLERSCRIPT_POSTFLIGHT');
 
         return true;
     }

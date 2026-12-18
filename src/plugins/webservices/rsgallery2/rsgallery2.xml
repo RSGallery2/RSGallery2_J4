@@ -17,4 +17,5 @@
     <folder>src</folder>
     <file>rsgallery2.xml</file>
   </files>
+  <changelogurl>https://raw.githubusercontent.com/RSGallery2/RSGallery2_J4/master/src/plugins/webservices/rsgallery2/changelog.xml</changelogurl>
 </extension>

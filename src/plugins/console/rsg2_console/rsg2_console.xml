@@ -15,4 +15,5 @@
     <folder>language</folder>
     <folder plugin="rsg2_console">src</folder>
   </files>
+  <changelogurl>https://raw.githubusercontent.com/RSGallery2/RSGallery2_J4/master/src/plugins/console/rsg2_console/changelog.xml</changelogurl>
 </extension>

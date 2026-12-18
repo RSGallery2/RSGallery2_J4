@@ -111,4 +111,5 @@
             </fieldset>
         </fields>
     </config>
+    <changelogurl>https://raw.githubusercontent.com/RSGallery2/RSGallery2_J4/master/src/modules/mod_rsg2_images/changelog.xml</changelogurl>
 </extension>

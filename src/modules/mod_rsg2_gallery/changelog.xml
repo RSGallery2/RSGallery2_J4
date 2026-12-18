@@ -1,0 +1,21 @@
+<changelogs>
+	<!-- security, fix, language, addition, change, remove, note -->
+	<changelog>
+		<element>mod_rsg2_gallery</element>
+		<type>module</type>
+		<version>5.0.1</version>
+		<date>2026-12-??</date>
+		<fix>
+			<item>Fixed: Linux servers: gallery model was not found (model name 'Galleryj3x' did not match the file name)</item>
+		</fix>
+	</changelog>
+	<changelog>
+		<element>mod_rsg2_gallery</element>
+		<type>module</type>
+		<version>5.0.0</version>
+		<date>2026-12-18</date>
+		<note>
+			<item>Own changelog started. Earlier changes are listed in the changelog of the RSGallery2 component</item>
+		</note>
+	</changelog>
+</changelogs>

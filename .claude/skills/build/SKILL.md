@@ -18,7 +18,7 @@ Arguments: `$ARGUMENTS`. Argument 1 is the target (default `component`). Argumen
 - Not targets of this skill:
   - `build_rector.bat` builds the component from the separate checkout `../RSGallery2_J4_rector/src` with the zip prefix `rector`.
   - `doApplyOld2New/` contains older or experimental task variants.
-  - These have no build batch: `mod_rsg2_galleries`, `mod_rsg2_image`, `mod_rsg2_images`, `mod_rsg2_slidepage` and the content plugins `rsg2_galleries`, `rsg2_image`, `rsg2_images`, `rsg2_latest_*` and `rsg2_random_images`.
+  - These have no build batch: `mod_rsg2_galleries`, `mod_rsg2_image`, `mod_rsg2_images` and the content plugins `rsg2_galleries`, `rsg2_image`, `rsg2_images`, `rsg2_latest_*` and `rsg2_random_images`.
 - `.buildPHP/README.md` documents the flags and options.
 
 ## 1. Resolve the target
@@ -28,17 +28,18 @@ Arguments: `$ARGUMENTS`. Argument 1 is the target (default `component`). Argumen
 | `component` | `build.bat` | `src/rsgallery2.xml` (then copied to the admin folder) |
 | `mod_rsg2_gallery` | `build_mod_rsg2_gallery.bat` | `src/modules/mod_rsg2_gallery/mod_rsg2_gallery.xml` |
 | `mod_rsg2_slideshow` | `build_mod_rsg2_slideshow.bat` | `src/modules/mod_rsg2_slideshow/mod_rsg2_slideshow.xml` |
+| `mod_rsg2_slidepage` | `build_mod_rsg2_slidepage.bat` | `src/modules/mod_rsg2_slidepage/mod_rsg2_slidepage.xml` |
 | `mod_rsg2_dashboard` | `build_mod_rsg2_dashboard.bat` | `src/administrator/components/com_rsgallery2/modules/mod_rsg2_dashboard/mod_rsg2_dashboard.xml` (administrator module, also shipped in the component zip) |
 | `plg_console` | `build_plg_rsg2_console.bat` | `src/plugins/console/rsg2_console/rsg2_console.xml` |
 | `plg_gallery` | `build_plg_rsg2_gallery.bat` | `src/plugins/content/rsg2_gallery/rsg2_gallery.xml` |
 | `plg_webservice` | `build_plg_rsg2_webservice.bat` | `src/plugins/webservices/rsgallery2/rsgallery2.xml` |
-| `all` | each of the seven batches above, in this order, with the same flag | all seven manifests |
+| `all` | each of the eight batches above, in this order, with the same flag | all eight manifests |
 
 The component zip contains the administrator module `mod_rsg2_dashboard` (component folder `modules/`), and `install_rsg2.php` installs it. Its **separate** build is only needed for installing the module on its own. A change to the module therefore needs a **component** build as well.
 
 With `all`, each extension keeps its **own** version, so the flag raises every version separately. For example, `-s` raises the component from `5.3.3` to `5.3.3.1` and `mod_rsg2_gallery` from `5.0.0.10` to `5.0.0.11`. For `all`:
 - Run the checks in step 2 **once** before the first batch.
-- For `-f`, `-r` and `-m`, ask **once**, showing a table of all seven extensions with their current and expected new versions.
+- For `-f`, `-r` and `-m`, ask **once**, showing a table of all eight extensions with their current and expected new versions.
 - Run step 3 and step 4.1 for each batch in turn. If a batch fails, or produces no new zip, **stop** and do not run the remaining batches. Report which builds have already finished.
 - Run steps 4.2 and 4.3 once at the end. The summary is a table with one row per extension: target, old version → new version, and the zip name.
 

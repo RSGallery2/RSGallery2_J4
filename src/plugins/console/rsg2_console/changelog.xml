@@ -1,0 +1,12 @@
+<changelogs>
+	<!-- security, fix, language, addition, change, remove, note -->
+	<changelog>
+		<element>rsg2_console</element>
+		<type>plugin</type>
+		<version>5.0.0</version>
+		<date>2026-12-18</date>
+		<note>
+			<item>Own changelog started. Earlier changes are listed in the changelog of the RSGallery2 component</item>
+		</note>
+	</changelog>
+</changelogs>

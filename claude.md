@@ -84,7 +84,7 @@ Each part follows standard Joomla 4+ MVC: `src/{Controller,Model,View,Table,Fiel
 ## Conventions
 
 - Indentation (`.editorconfig`): PHP and XML use 4 spaces; JS, CSS and JSON use 2 spaces; other files use tabs. Line endings are LF.
-- Every user-facing change gets an `<item>` in `administrator/components/com_rsgallery2/changelog.xml` under the topmost (upcoming) `<changelog>` version. The sections are `fix`, `change`, `addition`, `note` and so on.
+- Every user-facing change gets an `<item>` in the `changelog.xml` of the affected extension, under the topmost (upcoming) `<changelog>` version. The sections are `fix`, `change`, `addition`, `note` and so on. The component uses `administrator/components/com_rsgallery2/changelog.xml`. Each module and plugin has its own `changelog.xml` next to its manifest, and the manifest points to it with `<changelogurl>` (raw GitHub URL on `master`), which Joomla's extension manager shows. The upcoming version is the next fix version (e.g. `5.0.1` while the builds are at `5.0.0.x`).
 - **Duplicated files that must stay identical.** Two files exist twice:
   - `src/rsgallery2.xml` ↔ `src/administrator/components/com_rsgallery2/rsgallery2.xml` (component manifest)
   - `src/install_rsg2.php` ↔ `src/administrator/components/com_rsgallery2/install_rsg2.php` (install script)
