@@ -524,6 +524,8 @@ class GalleriesModel extends ListModel
             $query
                 ->select('*')
                 ->from($db->quoteName('#__rsg2_galleries'))
+                // root gallery of the nested tree has level 0
+                ->where($db->quoteName('level') . ' > 0')
                 ->order($db->quoteName('id') . ' DESC');
 
             $db->setQuery($query, 0, $limit);
