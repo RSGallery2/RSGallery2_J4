@@ -17,7 +17,7 @@
 		<addition>
 			<item>Added: Maintenance "Check gallery order": read only check of the gallery tree (root, parent, level, left/right values, path) with list of affected gallery IDs</item>
 			<item>Added: Maintenance "Rebuild gallery order": galleries without valid parent are moved below the root gallery, then level, order (left/right values) and path of all galleries are rebuilt</item>
-			<item>Added: Admin menu: quick link icons behind the RSGallery2 sub items (control panel: dashboard, upload, images: upload, maintenance: check gallery order)</item>
+			<item>Added: Admin menu: quick link icons behind the RSGallery2 sub items (control panel: control panel view, upload, images: upload, maintenance: maintenance view)</item>
 		</addition>
 	</changelog>
 	<changelog>

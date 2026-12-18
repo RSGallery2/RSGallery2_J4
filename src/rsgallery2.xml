@@ -34,7 +34,7 @@
     <menu img="class:images">RSGallery2<params><dashboard>rsgallery2</dashboard></params></menu>
     <submenu>
       <menu view="" img="class:home">COM_RSGALLERY2_MENU_CONTROL_PANEL
-				<params><menu-quicktask-title>COM_RSGALLERY2_MENU_QUICKTASK_DASHBOARD</menu-quicktask-title><menu-quicktask-icon>th-large</menu-quicktask-icon><menu-quicktask>index.php?option=com_cpanel&amp;view=cpanel&amp;dashboard=rsgallery2</menu-quicktask></params>
+				<params><menu-quicktask-title>COM_RSGALLERY2_MENU_CONTROL_PANEL</menu-quicktask-title><menu-quicktask-icon>th-large</menu-quicktask-icon><menu-quicktask>index.php?option=com_rsgallery2&amp;view=rsgallery2</menu-quicktask></params>
 			</menu>
       <menu view="galleries" img="class:images">COM_RSGALLERY2_MENU_GALLERIES
 				<params><menu-quicktask-title>COM_RSGALLERY2_ADD_GALLERY</menu-quicktask-title><menu-quicktask-icon>fas fa-plus</menu-quicktask-icon><menu-quicktask>index.php?option=com_rsgallery2&amp;task=gallery.add</menu-quicktask></params>
@@ -49,7 +49,7 @@
 				<params><menu-quicktask-title>COM_RSGALLERY2_MENU_CONFIG</menu-quicktask-title><menu-quicktask-icon>fas fa-cog</menu-quicktask-icon><menu-quicktask>index.php?option=com_config&amp;view=component&amp;component=com_rsgallery2</menu-quicktask></params>
 			</menu>
       <menu view="maintenance" img="class:equalizer">COM_RSGALLERY2_MENU_MAINTENANCE
-				<params><menu-quicktask-title>COM_RSGALLERY2_MENU_QUICKTASK_CHECK_GALLERY_ORDER</menu-quicktask-title><menu-quicktask-icon>cogs</menu-quicktask-icon><menu-quicktask>index.php?option=com_rsgallery2&amp;view=maintGalleryTree</menu-quicktask></params>
+				<params><menu-quicktask-title>COM_RSGALLERY2_MENU_MAINTENANCE</menu-quicktask-title><menu-quicktask-icon>cogs</menu-quicktask-icon><menu-quicktask>index.php?option=com_rsgallery2&amp;view=maintenance</menu-quicktask></params>
 			</menu>
     </submenu>
     <!-- Back-end files -->
